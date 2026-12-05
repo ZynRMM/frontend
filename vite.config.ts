@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // BoxServer's http profile (BoxServer.API launchSettings.json). BoxServer serves its routes from the root
+  // Zyn Server's http profile (Zyn.API launchSettings.json). Zyn Server serves its routes from the root
   // (POST /sign-in), so the portal's /api prefix is stripped on the way through.
   server: { proxy: { '/api': { target: 'http://localhost:8080', rewrite: (path) => path.replace(/^\/api/, '') } } },
   plugins: [
@@ -12,9 +12,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Zin',
-        short_name: 'Zin',
-        description: 'Manage and reach BoxAgent devices through BoxServer.',
+        name: 'Zyn',
+        short_name: 'Zyn',
+        description: 'Manage and reach Zyn Agent devices through Zyn Server.',
         start_url: '/dashboard',
         scope: '/',
         display: 'standalone',
@@ -31,7 +31,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // BoxServer routes on the same origin must reach the server, not the SPA shell.
+        // Zyn Server routes on the same origin must reach the server, not the SPA shell.
         navigateFallbackDenylist: [/^\/api\//, /^\/ws\//, /^\/web\//],
       },
     }),

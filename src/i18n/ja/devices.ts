@@ -123,8 +123,8 @@ const ja: Record<string, string> = {
   'Operating system': 'OS',
   'Copy command': 'コマンドをコピー',
   'Approve the agent': 'エージェントを承認',
-  'The agent connects to BoxServer over TLS with the token. Once approved, its tunnel opens.':
-    'エージェントはトークンを使って TLS 経由で BoxServer に接続します。承認されると、トンネルが開きます。',
+  'The agent connects to Zyn Server over TLS with the token. Once approved, its tunnel opens.':
+    'エージェントはトークンを使って TLS 経由で Zyn Server に接続します。承認されると、トンネルが開きます。',
   "Waiting agents didn't load.": '承認待ちのエージェントを読み込めませんでした。',
   'No agents are waiting for approval.': '承認待ちのエージェントはありません。',
   Approve: '承認',

@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// The brand mark and lockup: the Zin fox on an orange tile, the same drawing as public/favicon.svg (keep the two in
+// The brand mark and lockup: the Zyn fox on an orange tile, the same drawing as public/favicon.svg (keep the two in
 // step). The tile and the fox are fixed colours, so the mark reads on the sider, the sign-in page and the one-window
 // notice in both themes. Each instance takes its own gradient id: marks sharing one id would break when the first
 // one is hidden.
@@ -33,7 +33,7 @@ export default function Logo({ size = 40 }: { size?: number }) {
     <span className="logo">
       <LogoMark size={size} />
       <span className="logo-word">
-        Z<span>in</span>
+        Z<span>yn</span>
       </span>
     </span>
   )

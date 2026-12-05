@@ -80,7 +80,7 @@ export default function TokensPage() {
     <div className="stack">
       <PageHeader
         title={t('Enrollment tokens')}
-        subtitle={t('A token lets a new BoxAgent enroll. Copy it from here whenever you need it.')}
+        subtitle={t('A token lets a new Zyn Agent enroll. Copy it from here whenever you need it.')}
         actions={
           <Button type="primary" icon={<Icon name="plus" size={14} />} onClick={() => setCreating(true)}>
             {t('Create token')}

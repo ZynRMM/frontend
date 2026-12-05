@@ -4,7 +4,7 @@ import { t } from "../i18n";
 import { stopDemo } from "./demo";
 import { http, userMessage } from "./http";
 
-const STORAGE_KEY = "zin-session";
+const STORAGE_KEY = "zyn-session";
 
 let session = load();
 

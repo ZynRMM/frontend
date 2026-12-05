@@ -123,8 +123,8 @@ const vi: Record<string, string> = {
   'Operating system': 'Hệ điều hành',
   'Copy command': 'Sao chép lệnh',
   'Approve the agent': 'Duyệt agent',
-  'The agent connects to BoxServer over TLS with the token. Once approved, its tunnel opens.':
-    'Agent kết nối tới BoxServer qua TLS bằng token. Sau khi được duyệt, tunnel của nó sẽ mở.',
+  'The agent connects to Zyn Server over TLS with the token. Once approved, its tunnel opens.':
+    'Agent kết nối tới Zyn Server qua TLS bằng token. Sau khi được duyệt, tunnel của nó sẽ mở.',
   "Waiting agents didn't load.": 'Không tải được danh sách agent đang chờ.',
   'No agents are waiting for approval.': 'Không có agent nào đang chờ duyệt.',
   Approve: 'Duyệt',

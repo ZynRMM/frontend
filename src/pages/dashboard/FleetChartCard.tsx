@@ -23,7 +23,7 @@ const RANGES: { value: TimeRange; label: string }[] = [
   { value: '24h', label: '24h' },
   { value: '7d', label: '7d' },
 ]
-// The width of one chart point per range, as BoxServer averages them (see PRODUCT.md, Metrics history).
+// The width of one chart point per range, as Zyn Server averages them (see PRODUCT.md, Metrics history).
 const STEP: Record<TimeRange, number> = { '1h': MINUTE, '24h': 15 * MINUTE, '7d': 60 * MINUTE }
 const clock = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 const percent = (v: number) => `${Math.round(v)}%`
@@ -31,9 +31,9 @@ const percent = (v: number) => `${Math.round(v)}%`
 const CEILINGS = [10, 20, 25, 40, 50, 60, 80, 100]
 
 /**
- * The average usage of every device the user can see. BoxServer has no fleet-wide history, so each device's own
+ * The average usage of every device the user can see. Zyn Server has no fleet-wide history, so each device's own
  * history is read and averaged here, point by point.
- * shortcut: one request per device, fine for tens of machines; ask BoxServer for a fleet endpoint before hundreds.
+ * shortcut: one request per device, fine for tens of machines; ask Zyn Server for a fleet endpoint before hundreds.
  */
 export default function FleetChartCard({ devices }: { devices: Device[] }) {
   const [metric, setMetric] = useState<Metric>('cpu')

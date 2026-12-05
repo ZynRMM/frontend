@@ -153,7 +153,7 @@ const ja: Record<string, string> = {
     'このトークンではエージェントを登録できなくなります。登録済みのデバイスは引き続き動作します。',
   Revoke: '失効',
   'Revoke token …{tail}': 'トークン …{tail} を失効',
-  'A token lets a new BoxAgent enroll. Copy it from here whenever you need it.': 'トークンを使うと新しい BoxAgent を登録できます。必要なときにここからコピーできます。',
+  'A token lets a new Zyn Agent enroll. Copy it from here whenever you need it.': 'トークンを使うと新しい Zyn Agent を登録できます。必要なときにここからコピーできます。',
   'Create token': 'トークンを作成',
   'No tokens yet. Create one to enroll an agent.': 'トークンはまだありません。作成してエージェントを登録してください。',
 

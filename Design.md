@@ -1,6 +1,6 @@
-# Zin — Design System
+# Zyn — Design System
 
-Origin: the **Zin – System Design (Ant Design)** canvas
+Origin: the **Zyn – System Design (Ant Design)** canvas
 (https://claude.ai/artifact/5TYshytP6kBopBmewcPMv5), 15 artboards designed at 1440 px wide.
 The app has since moved away from the canvas in places: a light theme, a more compact spacing scale, a new
 sign-in page and logo. **This file records what the app does now.** Where the canvas and this file disagree,
@@ -65,7 +65,7 @@ Every text colour above clears 4.5:1 on the surface it sits on, in both themes. 
 
 ### Theme switching
 - The default follows the OS (`prefers-color-scheme`). The sun/moon button in the header overrides it; the choice is
-  saved in `localStorage` as `zin-theme`.
+  saved in `localStorage` as `zyn-theme`.
 - An inline script in `index.html` sets `<html data-theme>` before the first paint, so a light visit never flashes black.
 - Switching animates: the new theme spreads as a circle from the toggle (View Transitions API, 550 ms,
   `cubic-bezier(0.2, 0, 0, 1)`). Browsers without the API, and reduced-motion users, switch instantly.
@@ -170,13 +170,13 @@ Gotchas:
 **App shell**
 - Sider 216 px, `bg-surface`, right `border`. Below 992 px it collapses to zero width; antd's trigger opens it,
   parked in the header's left corner.
-- The browser tab title follows the breadcrumb: `Zin - Page` (`Zin - Devices - SRV-DB-01` on a detail page, where the last crumb is the device alias when it has one, else its hostname;
-  `Zin - Sign in` on the sign-in page), in the current language.
-- Header 56, `bg-surface`, bottom border: breadcrumb on the left (`Zin / Page`, current page in `text`); on the right a
+- The browser tab title follows the breadcrumb: `Zyn - Page` (`Zyn - Devices - SRV-DB-01` on a detail page, where the last crumb is the device alias when it has one, else its hostname;
+  `Zyn - Sign in` on the sign-in page), in the current language.
+- Header 56, `bg-surface`, bottom border: breadcrumb on the left (`Zyn / Page`, current page in `text`); on the right a
   240 px search (hidden under 576 px), the language select (144 px: a 20 × 14 flag from `src/assets/flags` + English / Tiếng Việt / 日本語; below 992 px a 64 px box with only the flag, the name kept in the page for screen readers and the open list still naming each language, since the other tools had squeezed the breadcrumb to nothing and the page overflowed near 576 px; switching redraws every screen in place, no reload),
   the theme toggle and the account button (28 px orange avatar + name; the menu holds
   the email and "Sign out").
-- The breadcrumb never wraps: the last crumb is cut with an ellipsis, and under 700 px the "Zin" root is dropped.
+- The breadcrumb never wraps: the last crumb is cut with an ellipsis, and under 700 px the "Zyn" root is dropped.
 - Page body: padding 20, vertical stack, gap 12.
 
 **Page header**: h1 + one-line subtitle on the left, actions on the right; wraps on narrow screens.
@@ -191,11 +191,11 @@ Gotchas:
 ## 6. Components
 
 ### Logo (`src/components/Logo.tsx`)
-- `LogoMark`: the Zin fox on an orange tile. The tile is a rounded square (radius 112 of 512) with a vertical gradient
+- `LogoMark`: the Zyn fox on an orange tile. The tile is a rounded square (radius 112 of 512) with a vertical gradient
   from `#E8820A` through `#F97316` to `#E1401B`. The fox is a flat white faceted head with its eyes cut out, so the
   gradient shows through, and a `#16181A` nose. All colours are fixed, so it reads on any ground in both themes; each
   instance takes its own gradient id.
-- `Logo`: mark + "Zin" (the "in" in `accent`). Sider uses 24 px, sign-in 40 px.
+- `Logo`: mark + "Zyn" (the "in" in `accent`). Sider uses 24 px, sign-in 40 px.
 
 ### Favicon and app icons
 - `public/favicon.svg`: the same tile and fox on a 512 viewBox. The tile is opaque, so one file reads on light and dark tab bars.
@@ -242,10 +242,10 @@ A table that ends a card is clipped to the card's bottom corners.
 - **Stat cards** (a grid of `minmax(220px, 1fr)` cards, so they wrap on narrow screens). Each card is an icon tile
   (28 px, radius 8, `bg-raised`) with the label, the figure (28/34 600), and a footer strip (`bg-raised`,
   12 px, top rule) for the context line. The figure is plain text, in `error` red when an average is at or over its alert threshold. The cards: Average CPU, RAM and Disk over the online devices ("Peak 94% on HOST" in the footer); Average Network I/O (in plus out in Mbps, "In x · Out y", the latest sample of
-  each online device from the last hour). There is no latency or reconnect card: BoxServer does not store either yet.
+  each online device from the last hour). There is no latency or reconnect card: Zyn Server does not store either yet.
 - **Usage over time** (full width): CPU / RAM / Disk and 1h / 24h / 7d switches, one line for the average of every
   device the user can see (`--series-1`), a column on the right with Now, Average, Peak (with the time it happened) and Lowest for the line shown, each with a bar on the 0-100 % scale (grey, red at the alert threshold) (under the chart as a row of four below 992 px), a legend with the value now, a y scale that fits the data (10, 20, 25, 40, 50, 60, 80 or 100 %), and a dashed
-  line at the default alert threshold when it is on the scale. BoxServer has no fleet-wide history, so the page reads `/devices/{id}/metrics` for each device and
+  line at the default alert threshold when it is on the scale. Zyn Server has no fleet-wide history, so the page reads `/devices/{id}/metrics` for each device and
   averages them point by point (each device's points are snapped to the range's step first, since agents report on
   their own clocks); "Loaded n of m devices" shows while they arrive.
 - **Device summary** (full width): every device, online ones first (busiest CPU first), as Device (links to its
@@ -370,12 +370,12 @@ Code block: bg `#090b0c` dark / `#101416` light, Geist Mono, radius 12. Terminal
 Relative times ("4 min ago") for last seen and activity.
 
 ### Not-yet-available actions
-Actions BoxServer has no endpoint for (edit tags, end a process, upload, download,
+Actions Zyn Server has no endpoint for (edit tags, end a process, upload, download,
 rename or delete a file) stay visible and toast "<Doing something> isn't available yet." They never fake success.
 
 ### Sign-in page (`/login`)
 `/login` is public; every other route sends a signed-out visitor there and returns them to the page they asked for.
-- Full-window artwork (`src/assets/zin.svg`, the canvas's sign-in art, inlined by `LoginBackground.tsx`): a mesh
+- Full-window artwork (`src/assets/zyn.svg`, the canvas's sign-in art, inlined by `LoginBackground.tsx`): a mesh
   lattice, orange hubs (`--bm-lime`: `#fb923c` dark, `#ea580c` light), OS tiles with status dots, and packets travelling along routes to the panel (SMIL, hidden under
   reduced motion). It paints with `--bm-*` variables defined on `.login-bg`, mapped to theme tokens, so one file
   serves both themes.
@@ -436,14 +436,14 @@ Add new ones there in the same style; don't mix in antd's icon set. No emoji.
 
 ## 9. Backend contract
 
-Zin Server wraps responses as `{ "data": ... }` on success and `{ "error": ... }` on failure. The app calls these today
+Zyn Server wraps responses as `{ "data": ... }` on success and `{ "error": ... }` on failure. The app calls these today
 (all under `VITE_API_URL`, default `/api`): `/log-in` (its reply carries `role`, which decides who sees the System group), `/log-out`, `/forgot-password` (placeholder name), `/devices`
 and `/devices/{host}` with `/revoke`, `/shell`, `/files`, `/services`, `/enrollments`,
 `/enrollment-tokens`, `/groups` (GET, POST, PATCH and DELETE `/groups/{id}`), `PUT /devices/{host}/groups`, `/devices/{host}/metrics?range=`, `/devices/{host}/processes`, `/sessions/summary`, `/disk-forecast`, `/users`, `/alerts`, `/alert-rules`, `/alert-channels`,
-`/file-transfers` (placeholder name; POST to start, GET to poll, DELETE to cancel). Zin Server serves only `/log-in` and `/log-out` so far; README has the full table.
+`/file-transfers` (placeholder name; POST to start, GET to poll, DELETE to cancel). Zyn Server serves only `/log-in` and `/log-out` so far; README has the full table.
 
 Realtime is planned over WebSocket (`/ws/events`, `/ws/terminal/{id}`); internal web apps go
-through BoxServer's reverse proxy at `/web/{agent}/{app}/*`.
+through Zyn Server's reverse proxy at `/web/{agent}/{app}/*`.
 
 ---
 
@@ -452,7 +452,7 @@ through BoxServer's reverse proxy at `/web/{agent}/{app}/*`.
 Vite + React 19 + TypeScript · Ant Design 6 · React Router · axios + TanStack Query · xterm.js · vite-plugin-pwa ·
 Vitest · oxlint.
 
-Data flow: page → `services/queries.ts` (query keys) → `services/*Service.ts` (axios) → BoxServer.
+Data flow: page → `services/queries.ts` (query keys) → `services/*Service.ts` (axios) → Zyn Server.
 Demo mode (`services/demo.ts`) swaps the axios adapter for one that answers every endpoint from `demoData.ts`, so
 no screen has a demo-only branch.
 
@@ -462,7 +462,7 @@ PWA: installable (manifest in `vite.config.ts`). Any number of tabs or windows m
 
 ## 11. Open points
 
-1. Architecture artboard says "BoxAgent (Go)"; the repo's BoxAgent is C# / .NET.
+1. Architecture artboard says "Zyn Agent (Go)"; the repo's Zyn Agent is C# / .NET.
 2. The canvas's Metrics tab became the Resource information card on Device detail (see Charts).
 3. English, Vietnamese and Japanese (PRODUCT.md, Language). Geist covers Vietnamese; Japanese text falls back from Geist
    to Hiragino Sans, Yu Gothic UI or Meiryo, so it is set in the OS's Japanese face. Dates read `04 Jul 2027` in
@@ -470,4 +470,4 @@ PWA: installable (manifest in `vite.config.ts`). Any number of tabs or windows m
 4. The canvas's selected menu item is a solid lime block; the app keeps a raised row with an accent icon.
 5. The canvas's Operations group (Command & Jobs, Audit), Security & Certificates and System Settings were removed
    in November 2026, along with their services, types and demo routes.
-6. Remote Desktop was removed in November 2026 until BoxServer and BoxAgent can stream a screen.
+6. Remote Desktop was removed in November 2026 until Zyn Server and Zyn Agent can stream a screen.

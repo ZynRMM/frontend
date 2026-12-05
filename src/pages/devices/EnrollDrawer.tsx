@@ -11,8 +11,8 @@ import type { OsFamily } from '../../types/device'
 
 const install = (os: OsFamily, token: string) =>
   os === 'Windows'
-    ? 'boxagent.exe install `\n  --server https://[SERVER_DOMAIN] `\n  --token ' + token
-    : 'sudo ./boxagent install \\\n  --server https://[SERVER_DOMAIN] \\\n  --token ' + token
+    ? 'zynagent.exe install `\n  --server https://[SERVER_DOMAIN] `\n  --token ' + token
+    : 'sudo ./zynagent install \\\n  --server https://[SERVER_DOMAIN] \\\n  --token ' + token
 
 type TokenForm = { lifetime: string; limit: number | 'custom' | 'unlimited'; custom: number }
 
@@ -32,7 +32,7 @@ export default function EnrollDrawer({ open, onClose, tokenOnly = false }: { ope
   const { message } = App.useApp()
   const queryClient = useQueryClient()
   const [os, setOs] = useState<OsFamily>('Windows')
-  // Held only while the drawer is open: BoxServer shows a token in full exactly once.
+  // Held only while the drawer is open: Zyn Server shows a token in full exactly once.
   const [issued, setIssued] = useState<EnrollmentToken | null>(null)
   const [form] = Form.useForm<TokenForm>()
   const limit = Form.useWatch('limit', form)
@@ -164,7 +164,7 @@ export default function EnrollDrawer({ open, onClose, tokenOnly = false }: { ope
           </h3>
           <p className="muted" style={{ margin: 0 }}>
             {t(
-              'The agent connects to BoxServer over TLS with the token. Once approved, its tunnel opens.',
+              'The agent connects to Zyn Server over TLS with the token. Once approved, its tunnel opens.',
             )}
           </p>
           {pending.isPending ? <Spin /> : null}

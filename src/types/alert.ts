@@ -21,7 +21,7 @@ export interface Alert {
   /** Device IDs. */
   deviceIds: string[]
   channelIds: string[]
-  /** Placeholders such as {device} are filled in by BoxServer when it sends. */
+  /** Placeholders such as {device} are filled in by Zyn Server when it sends. */
   message: string
 }
 
@@ -34,7 +34,7 @@ export interface WebhookHeader {
   value: string
 }
 
-/** What BoxServer sends back: never the bot token, the full webhook URL or the mail password. */
+/** What Zyn Server sends back: never the bot token, the full webhook URL or the mail password. */
 export interface AlertChannel {
   id: string
   kind: ChannelKind

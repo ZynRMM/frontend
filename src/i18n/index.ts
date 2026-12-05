@@ -10,7 +10,7 @@ export const LANGS: { value: Lang; label: string }[] = [
   { value: 'ja', label: '日本語' },
 ]
 
-const STORAGE_KEY = 'zin-lang'
+const STORAGE_KEY = 'zyn-lang'
 
 // English is the key, so it has no dictionary.
 const DICTIONARY: Record<Exclude<Lang, 'en'>, Record<string, string>> = { vi, ja }

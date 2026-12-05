@@ -152,7 +152,7 @@ const vi: Record<string, string> = {
     'Agent sẽ không thể dùng token này để đăng ký nữa. Các thiết bị đã đăng ký vẫn hoạt động bình thường.',
   Revoke: 'Thu hồi',
   'Revoke token …{tail}': 'Thu hồi token …{tail}',
-  'A token lets a new BoxAgent enroll. Copy it from here whenever you need it.': 'Token cho phép một BoxAgent mới đăng ký. Cần lúc nào thì sao chép ở đây.',
+  'A token lets a new Zyn Agent enroll. Copy it from here whenever you need it.': 'Token cho phép một Zyn Agent mới đăng ký. Cần lúc nào thì sao chép ở đây.',
   'Create token': 'Tạo token',
   'No tokens yet. Create one to enroll an agent.': 'Chưa có token nào. Hãy tạo một token để đăng ký agent.',
 

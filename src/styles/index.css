@@ -192,7 +192,7 @@ body .app-header .ant-breadcrumb li:last-child {
   text-overflow: ellipsis;
 }
 
-/* Narrow headers drop the "Zin" root crumb; the logo already says it. */
+/* Narrow headers drop the "Zyn" root crumb; the logo already says it. */
 @media (max-width: 700px) {
   body .app-header .ant-breadcrumb li:nth-child(-n + 2) {
     display: none;
@@ -1499,7 +1499,7 @@ body .icon-btn[aria-disabled='true'] {
   }
 }
 
-/* Background: zin.svg, the canvas's sign-in artwork, inlined by LoginBackground.tsx. It paints with --bm-*
+/* Background: zyn.svg, the canvas's sign-in artwork, inlined by LoginBackground.tsx. It paints with --bm-*
    variables; the ones the app already has point at its tokens, the rest are the canvas's own values. */
 .login-bg {
   position: absolute;
