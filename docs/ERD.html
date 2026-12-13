@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zyn - ERD</title>
+<link rel="icon" href="../public/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+<!--
+  Zyn tables and how they connect, in the console's look (tokens from src/styles/index.css).
+  Edit TABLES below: each table sits in a column (col) and stacks top to bottom in list order; a column with a
+  `ref` draws the line. Hover or tap a table to see only what it touches.
+-->
+<style>
+:root {
+  color-scheme: dark;
+  --brand: #38bdf8; --on-brand: #04121a; --accent: #7dd3fc;
+  --bg-page: #0b0c0e; --bg-raised: #1b1d20;
+  --border: #33373d; --border-control: #6b7078;
+  --text: #ededee; --text-secondary: #babdc2; --text-disabled: #8c9097;
+  --pk: #facc15;
+  --glass: rgba(21, 23, 25, 0.62); --glass-shell: rgba(16, 17, 19, 0.78);
+  --glass-blur: blur(24px) saturate(1.4);
+  --page-glow: radial-gradient(900px 560px at 88% -8%, rgba(125, 211, 252, 0.1), transparent 62%),
+    radial-gradient(800px 560px at -6% 108%, rgba(56, 189, 248, 0.06), transparent 62%);
+  --shadow-card: inset 0 1px 0 rgba(237, 237, 238, 0.07), 0 24px 48px -16px rgba(0, 0, 0, 0.8);
+  --photo-filter: none;
+  --line: #6b7078;
+  --mono: 'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --brand: #0369a1; --on-brand: #ffffff; --accent: #075985;
+  --bg-page: #eef0f2; --bg-raised: #f4f5f6;
+  --border: #cdd1d6; --border-control: #868b92;
+  --text: #141618; --text-secondary: #3e434a; --text-disabled: #5c6168;
+  --pk: #854d0e;
+  --glass: rgba(255, 255, 255, 0.78); --glass-shell: rgba(255, 255, 255, 0.88);
+  --page-glow: radial-gradient(900px 560px at 88% -8%, rgba(3, 105, 161, 0.08), transparent 62%),
+    radial-gradient(800px 560px at -6% 108%, rgba(3, 105, 161, 0.06), transparent 62%);
+  --shadow-card: 0 1px 0 rgba(20, 22, 24, 0.04), 0 24px 48px -16px rgba(20, 22, 24, 0.16);
+  --photo-filter: invert(1) hue-rotate(180deg) saturate(0.6);
+  --line: #868b92;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--page-glow) fixed, var(--bg-page);
+  color: var(--text); font-size: 14px; line-height: 22px;
+  font-family: Geist, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, Roboto, Arial, sans-serif;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../public/bg-glass.svg') center / cover no-repeat;
+  opacity: 0.45; filter: var(--photo-filter);
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px;
+  background: var(--glass-shell); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border);
+}
+h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.hint { color: var(--text-secondary); font-size: 13px; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.btn {
+  height: 32px; min-width: 32px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border-control); border-radius: 8px; background: transparent; color: var(--text);
+  font: inherit; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.btn:hover { border-color: var(--brand); color: var(--accent); }
+.btn[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.btn.icon { padding: 0; }
+
+main { padding: 24px 20px 40px; }
+.board { position: relative; transform-origin: 0 0; }
+.links { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.links path { fill: none; stroke: var(--line); stroke-width: 1.5; transition: opacity .2s, stroke .2s; }
+.links g.on path { stroke: var(--brand); stroke-width: 2.25; }
+.board.focus .links g:not(.on) { opacity: .1; }
+.board.focus .card:not(.on) { opacity: .3; }
+
+.card {
+  position: absolute; width: 230px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  background: var(--glass); box-shadow: var(--shadow-card); cursor: pointer;
+  transition: opacity .2s, border-color .2s, top .3s ease;
+}
+.card.on { border-color: var(--brand); }
+.card h2 {
+  margin: 0; height: 40px; padding: 0 14px; display: flex; align-items: center;
+  font: 600 13px var(--mono); border-bottom: 1px solid var(--border); background: var(--bg-raised);
+}
+.rows { padding: 4px 0; }
+.row { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 14px; font: 13px var(--mono); color: var(--text-secondary); }
+.row.key { color: var(--text); }
+.badge { width: 22px; flex: none; font: 600 10px/16px var(--mono); text-align: center; border-radius: 4px; }
+.badge.pk { color: var(--pk); box-shadow: inset 0 0 0 1px var(--pk); }
+.badge.fk { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.more { height: 26px; padding: 0 14px 0 44px; font-size: 12px; line-height: 22px; color: var(--text-disabled); }
+
+@media (max-width: 700px) { .hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="fox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#fox)"/><path fill="#04121A" fill-rule="evenodd" d="M256 188.1L309.5 165.1L391.7 62L393.6 232L426.1 302.7L301.9 390.6L281.7 415.9L230.3 415.9L210.1 390.6L85.9 302.7L118.4 232L120.3 62L202.5 165.1ZM136.1 107.8L135 198L179.7 162.5ZM375.9 107.8L377 198L332.3 162.5ZM154.7 270.2L184.4 267.8L208.2 285.5L177.8 290.7ZM357.3 270.2L327.6 267.8L303.8 285.5L334.2 290.7Z"/><path fill="#04121A" d="M281.7 414.4L256 448L230.3 414.4Z"/></svg>
+  <h1>Zyn tables</h1>
+  <span class="hint">Hover or tap a table to see what it connects to</span>
+  <div class="tools">
+    <button class="btn" id="all" aria-pressed="false">All columns</button>
+    <button class="btn icon" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main><div class="board" id="board"><svg class="links" id="links"></svg></div></main>
+
+<script>
+// Each column: [name, ref?]. A name ending in "*" is the primary key; a column with a ref is a foreign key.
+const TABLES = [
+  { name: 'accounts', col: 0, cols: [['id*'], ['email'], ['name'], ['role'], ['password_hash'], ['disabled'], ['last_sign_in_at'], ['created_at']] },
+  { name: 'enrollment_tokens', col: 0, cols: [['id*'], ['token_hash'], ['expires_at'], ['max_devices'], ['created_by', 'accounts'], ['created_at']] },
+  { name: 'pending_enrollments', col: 0, cols: [['id*'], ['token_id', 'enrollment_tokens'], ['host'], ['os'], ['ip'], ['requested_at']] },
+
+  { name: 'account_group_access', col: 1, cols: [['account_id*', 'accounts'], ['group_id*', 'device_groups']] },
+  { name: 'account_device_access', col: 1, cols: [['account_id*', 'accounts'], ['device_id*', 'devices']] },
+  { name: 'remote_sessions', col: 1, cols: [['id*'], ['account_id', 'accounts'], ['device_id', 'devices'], ['kind'], ['started_at'], ['ended_at']] },
+  { name: 'file_transfers', col: 1, cols: [['id*'], ['from_device_id', 'devices'], ['to_device_id', 'devices'], ['created_by', 'accounts'], ['from_path'], ['to_path'], ['created_at']] },
+  { name: 'file_transfer_items', col: 1, cols: [['transfer_id*', 'file_transfers'], ['name*'], ['size'], ['copied'], ['state']] },
+
+  { name: 'device_groups', col: 2, cols: [['id*'], ['name'], ['created_at']] },
+  { name: 'device_group_members', col: 2, cols: [['device_id*', 'devices'], ['group_id*', 'device_groups']] },
+  { name: 'devices', col: 2, cols: [['id*'], ['enrollment_token_id', 'enrollment_tokens'], ['host'], ['alias'], ['os'], ['os_version'], ['os_architecture'], ['ip'], ['mac'], ['agent_version'], ['enrolled_at'], ['last_seen_at']] },
+  { name: 'device_metrics', col: 2, cols: [['device_id*', 'devices'], ['at*'], ['cpu'], ['ram'], ['disk'], ['net_in'], ['net_out']] },
+
+  { name: 'alert_scope_groups', col: 3, cols: [['alert_id*', 'alerts'], ['group_id*', 'device_groups']] },
+  { name: 'alert_scope_devices', col: 3, cols: [['alert_id*', 'alerts'], ['device_id*', 'devices']] },
+  { name: 'alert_events', col: 3, cols: [['id*'], ['alert_id', 'alerts'], ['rule_id', 'alert_rules'], ['device_id', 'devices'], ['value'], ['fired_at'], ['resolved_at']] },
+
+  { name: 'alerts', col: 4, cols: [['id*'], ['name'], ['message']] },
+  { name: 'alert_rule_links', col: 4, cols: [['alert_id*', 'alerts'], ['rule_id*', 'alert_rules']] },
+  { name: 'alert_channel_links', col: 4, cols: [['alert_id*', 'alerts'], ['channel_id*', 'alert_channels']] },
+
+  { name: 'alert_rules', col: 5, cols: [['id*'], ['name'], ['metric'], ['threshold'], ['minutes']] },
+  { name: 'alert_channels', col: 5, cols: [['id*'], ['kind'], ['name'], ['chat_id'], ['bot_token'], ['webhook_url'], ['smtp_host'], ['smtp_port'], ['username'], ['password'], ['recipients']] },
+]
+
+const W = 230, GAP_X = 80, GAP_Y = 28, HEAD = 40, ROW = 26, PAD = 4
+const board = document.getElementById('board'), svg = document.getElementById('links')
+const NS = 'http://www.w3.org/2000/svg'
+const byName = Object.fromEntries(TABLES.map((t) => [t.name, t]))
+let showAll = false, pinned = null
+
+const isKey = ([name, ref]) => name.endsWith('*') || Boolean(ref)
+const shownCols = (t) => (showAll ? t.cols : t.cols.filter(isKey))
+const pkOf = (t) => t.cols.find(([n]) => n.endsWith('*'))[0].replace('*', '')
+
+// ---- Cards ----
+const cards = {}
+for (const t of TABLES) {
+  const el = document.createElement('section')
+  el.className = 'card'
+  el.tabIndex = 0
+  el.dataset.name = t.name
+  board.appendChild(el)
+  cards[t.name] = el
+}
+function renderCards() {
+  for (const t of TABLES) {
+    const cols = shownCols(t), hiddenN = t.cols.length - cols.length
+    cards[t.name].innerHTML = `<h2>${t.name}</h2><div class="rows">` + cols.map(([n, ref]) => {
+      const pk = n.endsWith('*'), name = n.replace('*', '')
+      const badge = pk ? '<span class="badge pk">PK</span>' : ref ? '<span class="badge fk">FK</span>' : '<span class="badge"></span>'
+      return `<div class="row${pk || ref ? ' key' : ''}"${ref ? ` title="→ ${ref}.${pkOf(byName[ref])}"` : ''}>${badge}${name}</div>`
+    }).join('') + (hiddenN ? `<div class="more">+${hiddenN} more</div>` : '') + '</div>'
+  }
+}
+
+// ---- Layout: columns left to right, tables stacked in list order ----
+const box = {}
+function layout() {
+  const tops = {}
+  for (const t of TABLES) {
+    const y = tops[t.col] ?? 0
+    const h = cards[t.name].offsetHeight
+    box[t.name] = { x: t.col * (W + GAP_X), y, h }
+    tops[t.col] = y + h + GAP_Y
+    cards[t.name].style.left = `${box[t.name].x}px`
+    cards[t.name].style.top = `${y}px`
+  }
+  const width = Math.max(...Object.values(box).map((b) => b.x + W))
+  const height = Math.max(...Object.values(box).map((b) => b.y + b.h))
+  board.style.width = `${width}px`; board.style.height = `${height}px`
+  // Fit the width of the window; never blow up past 100 %.
+  const scale = Math.min(1, (document.querySelector('main').clientWidth - 40) / width)
+  board.style.transform = `scale(${scale})`
+  board.parentElement.style.height = `${height * scale + 64}px`
+  svg.setAttribute('width', width); svg.setAttribute('height', height)
+  drawLinks()
+}
+
+// ---- Lines: from the foreign key's row to the primary key's row ----
+const rowY = (t, col) => box[t.name].y + HEAD + PAD + shownCols(t).findIndex(([n]) => n.replace('*', '') === col) * ROW + ROW / 2
+function drawLinks() {
+  svg.innerHTML = ''
+  for (const t of TABLES) for (const [n, ref] of t.cols) {
+    if (!ref || !byName[ref]) continue
+    const to = byName[ref], a = box[t.name], b = box[ref]
+    const y1 = rowY(t, n.replace('*', '')), y2 = rowY(to, pkOf(to))
+    let x1, x2, d1, d2
+    if (a.x < b.x) { x1 = a.x + W; x2 = b.x; d1 = 1; d2 = 1 }
+    else if (a.x > b.x) { x1 = a.x; x2 = b.x + W; d1 = -1; d2 = -1 }
+    else { x1 = a.x + W; x2 = b.x + W; d1 = 1; d2 = -1 } // same column: loop out on the right
+    const bend = Math.max(50, Math.abs(x2 - x1) / 2)
+    const g = document.createElementNS(NS, 'g')
+    g.dataset.from = t.name; g.dataset.to = ref
+    const p = document.createElementNS(NS, 'path')
+    // Crow's foot on the many side (the foreign key), a bar on the one side.
+    const foot = `M${x1 + 12 * d1} ${y1}L${x1} ${y1 - 6}M${x1 + 12 * d1} ${y1}L${x1} ${y1 + 6}`
+    const bar = `M${x2 - 8 * d2} ${y2 - 6}V${y2 + 6}`
+    p.setAttribute('d', `M${x1} ${y1}C${x1 + bend * d1} ${y1} ${x2 - bend * d2} ${y2} ${x2} ${y2}` + foot + bar)
+    g.appendChild(p)
+    svg.appendChild(g)
+  }
+  highlight(pinned)
+}
+
+// ---- Focus: a table, its lines and the tables at their other ends ----
+function highlight(name) {
+  board.classList.toggle('focus', Boolean(name))
+  for (const el of board.querySelectorAll('.on')) el.classList.remove('on')
+  if (!name) return
+  cards[name].classList.add('on')
+  for (const g of svg.children) {
+    if (g.dataset.from !== name && g.dataset.to !== name) continue
+    g.classList.add('on')
+    cards[g.dataset.from].classList.add('on'); cards[g.dataset.to].classList.add('on')
+  }
+}
+board.addEventListener('mouseover', (e) => { const c = e.target.closest('.card'); if (c && !pinned) highlight(c.dataset.name) })
+board.addEventListener('mouseleave', () => { if (!pinned) highlight(null) })
+// Click or tap pins a table (touch screens have no hover); again, or a click on empty space, lets go.
+board.addEventListener('click', (e) => {
+  const c = e.target.closest('.card')
+  pinned = c && pinned !== c.dataset.name ? c.dataset.name : null
+  highlight(pinned)
+})
+board.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.card')) { e.preventDefault(); e.target.click() } })
+board.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c && !pinned) highlight(c.dataset.name) })
+
+// ---- Toolbar ----
+document.getElementById('all').onclick = (e) => {
+  showAll = !showAll
+  e.currentTarget.setAttribute('aria-pressed', showAll)
+  renderCards(); layout()
+}
+const applyTheme = (m) => { document.documentElement.dataset.theme = m; localStorage.setItem('zyn-theme', m) }
+applyTheme(localStorage.getItem('zyn-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+document.getElementById('theme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')
+
+renderCards(); layout()
+addEventListener('resize', layout)
+// Card heights follow the web font; lay out again once it is in.
+document.fonts && document.fonts.ready.then(layout)
+</script>
+</body>
+</html>
