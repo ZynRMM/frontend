@@ -14,7 +14,7 @@ Roles:
 - **System**: the service provider's own account (a developer or staff). Everything, plus managing users. There is exactly one System account.
 - **User**: a customer who signed up for the service. Runs commands and opens remote sessions, but only on the devices the System account gives them: whole groups (including devices added to those groups later) and/or single devices. A User with nothing assigned reaches no device. Every account the System account creates is a User. Users never see the System account section of the menu (Users & Access, Enrollment tokens).
 
-Their job: know which machines are healthy, find the ones that need attention, reach any machine without a VPN or inbound ports, and hear about trouble on Telegram, Discord or email.
+Their job: know which machines are healthy, find the ones that need attention, reach any machine without a VPN or inbound ports, and hear about trouble on Telegram, email or Microsoft Teams.
 
 ## Product Purpose
 
@@ -45,25 +45,25 @@ The control plane runs on the company's own server, inside its network; there is
 5. Zyn Server lets the agent in and the tunnel opens.
 
 **Remote access and usage**
-- Internal web apps on agent machines (e.g. Grafana, in-house dashboards) are reached through Zyn Server's reverse proxy at `/web/{agent}/{app}/*`.
+- Docker containers on an agent machine are listed through the agent tunnel (`/devices/{host}/containers`, a placeholder name Zyn Server does not have yet; only the demo answers). Start, stop and restart are not available yet. Reaching internal web apps through the reverse proxy at `/web/{agent}/{app}/*` has no screen since the Remote Service page was replaced.
 - Zyn is used mainly in desktop browsers. It can be installed as a PWA, and can be open in several tabs or windows at once.
 
 ## Capabilities and Constraints
 
 **Built in Zyn**
-- Screens: Dashboard, Devices (list, detail, enrollment), Remote Terminal, Remote Files, Remote Service, Groups, Alerts, Rules, Channels, Users & Access, Enrollment tokens. Command & Jobs, Audit, Security & Certificates and System Settings were removed from the console, and Remote Desktop until a screen can be streamed.
+- Screens: Dashboard, Devices (list, detail, enrollment), Terminal, File Explorer, Docker, Groups, Alerts, Rules, Channels, Users & Access, Enrollment tokens. Command & Jobs, Audit, Security & Certificates and System Settings were removed from the console, and Remote Desktop until a screen can be streamed.
 - Sign-in with email and password, and a "Forgot password?" form that requests a reset email.
 - Dark and light themes: the OS setting by default, switchable in the header.
 
 **What works end to end**
 - Zyn Server serves sign-in, sign-out, the device list, usage history, processes and enrollment tokens (`POST /log-in`, `POST /log-out`, `GET /devices`, `GET /devices/{host}`, `GET /devices/{host}/metrics`, `GET /devices/{id}/processes`, `/enrollment-tokens`, System only) so far. Every other screen calls its real endpoint; while Zyn Server answers 404 the screen shows empty tables and cards (`emptyIfMissing` in `services/queries.ts`), and any other failure shows its error state.
 - The password-reset request posts to `/forgot-password`, a route Zyn Server does not have yet; the name is a placeholder.
-- Remote Files can open a second device and copy or one-way sync files between the two. It calls `/file-transfers`, another placeholder name Zyn Server does not have yet; only the demo runs it.
-- Alerts: a rule is a named condition (CPU, RAM or disk over a limit, or offline, for N minutes). An alert applies rules to all devices, groups or single devices and sends a message, from a template with fields such as {device} and {value}, to channels: Telegram (bot token + chat ID), Discord (webhook), email (Gmail app password or any SMTP server) or any webhook URL (with its own method, headers and JSON body). Zyn Server is expected to evaluate and send; Zyn only configures it through `/alerts`, `/alert-rules` and `/alert-channels`, placeholder names. Secrets are write-only. Only the demo answers today, and its Send test sends nothing.
+- File Explorer can open a second device and copy or one-way sync files between the two. It calls `/file-transfers`, another placeholder name Zyn Server does not have yet; only the demo runs it.
+- Alerts: a rule is a named condition (CPU, RAM or disk over a limit, or offline, for N minutes). An alert applies rules to all devices, groups or single devices and sends a message, from a template with fields such as {device} and {value}, to channels: Telegram (bot token + chat ID), email (Gmail app password or any SMTP server) or Microsoft Teams (a channel's Workflows webhook URL). Zyn Server is expected to evaluate and send; Zyn only configures it through `/alerts`, `/alert-rules` and `/alert-channels`, placeholder names. Secrets are write-only. Only the demo answers today, and its Send test sends nothing.
 - A few actions are stubbed (ending a process, uploading, downloading, renaming or deleting a file): they say "<action> isn't available yet." and never fake success.
 
 **Demo mode**
-- "Explore the demo" on the sign-in page runs the whole console against a sample fleet of 12 machines, with no backend. It swaps the shared HTTP adapter, so the demo runs the same screens and services as the real panel.
+- "Try the demo" on the sign-in page runs the whole console against a sample fleet of 12 machines, with no backend. It swaps the shared HTTP adapter, so the demo runs the same screens and services as the real panel.
 - Changes made in the demo live in memory and are gone on reload. The demo ends with the browser tab or on sign-out.
 
 **Zyn Server API**

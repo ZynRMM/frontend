@@ -1,4 +1,4 @@
-import type { FileListing, FileTransfer, NewFileTransfer, RemoteService, Shell, ShellResult } from '../types/remote'
+import type { FileListing, FileTransfer, NewFileTransfer, DockerContainer, Shell, ShellResult } from '../types/remote'
 import { http } from './http'
 
 // Every remote action goes to the panel, which relays it down the device's own tunnel. The portal
@@ -16,8 +16,9 @@ export async function getFiles(id: string, path: string) {
   return data
 }
 
-export async function getServices(id: string) {
-  const { data } = await http.get<RemoteService[]>(`${of(id)}/services`)
+// Placeholder name: Zyn Server has no Docker endpoint yet.
+export async function getContainers(id: string) {
+  const { data } = await http.get<DockerContainer[]>(`${of(id)}/containers`)
   return data
 }
 

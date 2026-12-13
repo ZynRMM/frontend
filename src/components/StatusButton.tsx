@@ -52,9 +52,12 @@ export default function StatusButton({ device }: { device: Device }) {
         // Online and Offline differ in shape, not only hue (index.css): a filled pill with a solid dot against an
         // empty grey one with a ring. Offline is grey, not red: a switched-off machine is not an error.
         className={`status-btn ${online ? 'is-online' : 'is-offline'}`}
+        // The dot goes in `icon`, not the children: antd then swaps it for the spinner in place, where a
+        // button with no icon animates the spinner's width open and closed and the row jolts.
+        icon={<span className="status-dot" aria-hidden="true" />}
       >
-        {busy ? null : <span className="status-dot" aria-hidden="true" />}
-        {state}
+        {/* Keyed by the word, so it remounts and fades in on every change (index.css .status-label). */}
+        <span key={state} className="status-label">{state}</span>
       </Button>
     </Tooltip>
   )

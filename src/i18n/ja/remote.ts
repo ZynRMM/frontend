@@ -2,7 +2,6 @@
 // The PickFirst `what` phrases read as a relative clause before 「デバイス」, e.g. 「ターミナルを開くデバイスを選択」.
 const ja: Record<string, string> = {
   // src/pages/remote-terminal/TerminalPage.tsx
-  'Remote Terminal': 'リモートターミナル',
   "Run a command through the device's own tunnel. Every command is written to the audit log.":
     'デバイス専用のトンネル経由でコマンドを実行します。すべてのコマンドは監査ログに記録されます。',
   'open a terminal on': 'ターミナルを開く',
@@ -11,28 +10,31 @@ const ja: Record<string, string> = {
     'whoami、hostname、uptime、df、ipconfig、ls、get-service などを試してください。',
   Shell: 'シェル',
 
-  // src/pages/remote-services/ServicesPage.tsx
-  Service: 'サービス',
-  Port: 'ポート',
+  // src/pages/remote-docker/DockerPage.tsx
   Status: '状態',
   running: '実行中',
   stopped: '停止',
-  Address: 'アドレス',
   Actions: '操作',
-  'Address copied': 'アドレスをコピーしました',
-  'Copy failed. Select the address and copy it manually.': 'コピーできませんでした。アドレスを選択して手動でコピーしてください。',
-  'Copy link': 'リンクをコピー',
-  Open: '開く',
-  'Remote Service': 'リモートサービス',
-  "Open web apps running on a device — Grafana, an internal dashboard — through the panel's proxy.":
-    'デバイス上で動作している Web アプリ (Grafana や社内ダッシュボードなど) を、パネルのプロキシ経由で開きます。',
-  'list the web apps on': 'Web アプリを一覧表示する',
-  'Web apps on {host}': '{host} の Web アプリ',
-  "The service list didn't load. {reason}": 'サービス一覧を読み込めませんでした。{reason}',
-  'No web app is listening on {host}.': '{host} で待ち受けている Web アプリはありません。',
+  Docker: 'Docker',
+  Details: '詳細',
+  Image: 'イメージ',
+  'Container': 'コンテナ',
+  'Ports': 'ポート',
+  'paused': '一時停止',
+  'Restart': '再起動',
+  'Stop': '停止',
+  'Start': '開始',
+  'Restarting a container': 'コンテナの再起動',
+  'Stopping a container': 'コンテナの停止',
+  'Starting a container': 'コンテナの起動',
+  'See the containers on a device and start, stop or restart them.': 'デバイス上のコンテナを確認し、起動・停止・再起動します。',
+  'list the containers on': 'コンテナを一覧表示する',
+  'Containers on {host}': '{host} のコンテナ',
+  "The container list didn't load. {reason}": 'コンテナ一覧を読み込めませんでした。{reason}',
+  'No containers on {host}.': '{host} にコンテナはありません。',
 
   // src/pages/remote-files/FilesPage.tsx
-  'Remote Files': 'リモートファイル',
+  'File Explorer': 'ファイルエクスプローラー',
   'Copy files between two devices, each through its own agent tunnel.':
     '2 台のデバイス間で、それぞれのエージェントのトンネル経由でファイルをコピーします。',
   'Browse, download and upload files on a device through its agent tunnel.':

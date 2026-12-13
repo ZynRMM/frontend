@@ -12,7 +12,7 @@ import { navItem } from '../../config/nav'
 import { t } from '../../i18n'
 import { devicesQuery, groupsQuery } from '../../services/queries'
 import type { Device, DeviceFilter } from '../../types/device'
-import { filterDevices } from '../../utils/devices'
+import { filterDevices, osLabel } from '../../utils/devices'
 import EnrollDrawer from './EnrollDrawer'
 
 const ALL = () => ({ value: '', label: t('All') })
@@ -95,11 +95,8 @@ export default function DevicesPage() {
       ...choice([ALL(), ...groups.map((g) => ({ value: g.id, label: g.name }))], 'group'),
       render: (_, d) => <DeviceGroups device={d} groups={groups} />,
     },
-    { title: <Th icon="desktop" label="OS" />, dataIndex: 'os', ...choice(OS_OPTIONS(), 'os') },
-    { title: <Th icon="tag" label={t('Version')} />, dataIndex: 'osVersion' },
-    { title: <Th icon="chip" label={t('Arch')} />, dataIndex: 'osArchitecture' },
+    { title: <Th icon="desktop" label="OS" />, key: 'os', render: (_, d) => osLabel(d), ...choice(OS_OPTIONS(), 'os') },
     { title: <Th icon="web" label="IP" />, dataIndex: 'ip' },
-    { title: <Th icon="hash" label="MAC" />, key: 'mac', render: (_, d) => <code>{d.mac}</code> },
     {
       title: <Th icon="box" label={t('Agent')} />,
       key: 'agent',

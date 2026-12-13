@@ -10,8 +10,8 @@ import DeviceDetailPage from './pages/device-detail/DeviceDetailPage'
 import DevicesPage from './pages/devices/DevicesPage'
 import GroupsPage from './pages/groups/GroupsPage'
 import LoginPage from './pages/login/LoginPage'
+import DockerPage from './pages/remote-docker/DockerPage'
 import FilesPage from './pages/remote-files/FilesPage'
-import ServicesPage from './pages/remote-services/ServicesPage'
 import TokensPage from './pages/tokens/TokensPage'
 import UserPage from './pages/users/UserPage'
 import UsersPage from './pages/users/UsersPage'
@@ -46,7 +46,7 @@ export default function App() {
         <Route path="groups" element={<GroupsPage />} />
         <Route path="remote-terminal" element={<TerminalPage />} />
         <Route path="remote-files" element={<FilesPage />} />
-        <Route path="remote-services" element={<ServicesPage />} />
+        <Route path="remote-docker" element={<DockerPage />} />
         <Route path="alerts" element={<AlertsPage />} />
         <Route path="alert-rules" element={<AlertRulesPage />} />
         <Route path="alert-channels" element={<ChannelsPage />} />

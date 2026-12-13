@@ -2,7 +2,7 @@ import type { Alert, AlertChannel, AlertRule } from '../types/alert'
 import type { Account, EnrollmentToken } from '../types/admin'
 import type { RemoteSessions, TimeRange } from '../types/dashboard'
 import type { Device, DeviceGroup, DeviceProcess, DiskForecast, MetricPoint, OsFamily, PendingEnrollment, ProcessStatus } from '../types/device'
-import type { FileEntry, FileListing, RemoteService, Shell } from '../types/remote'
+import type { FileEntry, FileListing, DockerContainer, Shell } from '../types/remote'
 import { DAY, MINUTE, SECOND, fromNow } from '../utils/time'
 
 // A believable fleet for the demo: a mix of office desktops, two servers and a workshop, with a few
@@ -334,19 +334,23 @@ export function listFiles(host: string, path: string): FileListing {
   return { path, entries }
 }
 
-const SERVICES: Record<string, RemoteService[]> = {
+const CONTAINERS: Record<string, DockerContainer[]> = {
   'SRV-MON-01': [
-    { name: 'Grafana', port: 3000, path: 'grafana', status: 'running', kind: 'Dashboards' },
-    { name: 'Prometheus', port: 9090, path: 'prometheus', status: 'running', kind: 'Metrics' },
+    { id: 'c1a9f0', name: 'grafana', image: 'grafana/grafana:11.2', state: 'running', status: 'Up 6 days', ports: ['3000:3000'] },
+    { id: 'c2b7d1', name: 'prometheus', image: 'prom/prometheus:v2.54', state: 'running', status: 'Up 6 days', ports: ['9090:9090'] },
+    { id: 'c3e4a2', name: 'node-exporter', image: 'prom/node-exporter:v1.8', state: 'paused', status: 'Up 6 days (Paused)', ports: [] },
   ],
   'SRV-WEB-01': [
-    { name: 'Intranet', port: 8080, path: 'intranet', status: 'running', kind: 'Web app' },
-    { name: 'Wiki', port: 8081, path: 'wiki', status: 'stopped', kind: 'Web app' },
+    { id: 'd1f2b3', name: 'intranet', image: 'nginx:1.27', state: 'running', status: 'Up 2 days', ports: ['8080:80'] },
+    { id: 'd2c3a4', name: 'wiki', image: 'requarks/wiki:2', state: 'exited', status: 'Exited (0) 3 hours ago', ports: [] },
   ],
-  'SRV-DB-01': [{ name: 'pgAdmin', port: 5050, path: 'pgadmin', status: 'running', kind: 'Database' }],
+  'SRV-DB-01': [
+    { id: 'e1a5c6', name: 'postgres', image: 'postgres:16', state: 'running', status: 'Up 14 days', ports: ['5432:5432'] },
+    { id: 'e2b6d7', name: 'pgadmin', image: 'dpage/pgadmin4:8', state: 'running', status: 'Up 14 days', ports: ['5050:80'] },
+  ],
 }
 
-export const servicesOn = (host: string): RemoteService[] => SERVICES[host] ?? []
+export const containersOn = (host: string): DockerContainer[] => CONTAINERS[host] ?? []
 
 // Canned replies, so the demo terminal answers the commands an operator would actually try first.
 const REPLIES: { match: RegExp; output: (host: string) => string }[] = [
@@ -418,8 +422,7 @@ export const accounts: Account[] = [
 export const alertChannels: AlertChannel[] = [
   { id: 'ch-1', kind: 'telegram', name: 'IT on-call', chatId: '-1002233445566' },
   { id: 'ch-2', kind: 'email', name: 'IT mailbox', smtpHost: 'smtp.gmail.com', smtpPort: 587, username: 'alerts.company@gmail.com', to: ['it@company.com'] },
-  { id: 'ch-3', kind: 'discord', name: '#server-alerts', webhookTail: 'k9Qz' },
-  { id: 'ch-4', kind: 'webhook', name: 'Ops hook', webhookTail: '7f2a', method: 'POST', headerNames: ['Authorization'], body: '{"text": "{message}"}' },
+  { id: 'ch-3', kind: 'teams', name: 'IT Ops channel', webhookTail: 'k9Qz' },
 ]
 
 export const alertRules: AlertRule[] = [

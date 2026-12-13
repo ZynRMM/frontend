@@ -3,70 +3,70 @@ import { theme, type ThemeConfig } from 'antd'
 export type ThemeMode = 'dark' | 'light'
 
 // Token names follow Design.md §1; index.css mirrors them as CSS variables per [data-theme].
-// `brand` is the tangerine fill (buttons, selected segment, checkbox, switch) with dark text in both modes.
-// `accent` is antd's colorPrimary, which antd also uses for text, borders and focus: the fill's orange on dark
-// (8.2:1 on the surface), a deeper #c2410c on light (5.2:1 on white), where the bright fill would be too faint as text.
+// `brand` is the sky fill (buttons, selected segment, checkbox, switch): dark text on dark, white on light.
+// `accent` is antd's colorPrimary, which antd also uses for text, borders and focus: a paler sky on dark (11:1 on
+// the surface), a deeper #075985 on light (7.4:1 on white), where the fill would be too faint as text.
 const palettes = {
   dark: {
-    brand: '#fb923c',
-    brandHover: '#fdba74',
-    onBrand: '#090b0c',
-    accent: '#fb923c',
-    accentHover: '#fdba74',
-    onSolid: '#090b0c',
-    bgPage: '#000000',
-    bgSurface: '#101416',
-    bgRaised: '#151a1d',
-    bgButton: '#1b2124',
-    bgHover: '#1b2124',
-    bgStrong: '#232b2f',
-    bgTrack: '#151a1d',
-    border: '#2a3135',
-    borderControl: '#5f676b',
-    text: '#f1efe7',
-    textSecondary: '#a7adb0',
-    textDisabled: '#7a8287',
-    // Status colours keep clear of the orange accent: green for good, yellow (not amber) for warning, rose-red
-    // (not coral) for error, so no status reads as a button or link.
-    success: '#7fd88f',
-    successBg: '#12261a',
-    successBorder: '#2e5a3a',
-    rowSelectedHover: '#173020',
+    brand: '#38bdf8',
+    brandHover: '#7dd3fc',
+    onBrand: '#04121a',
+    accent: '#7dd3fc',
+    accentHover: '#bae6fd',
+    onSolid: '#04121a',
+    bgPage: '#0b0c0e',
+    bgSurface: '#151719',
+    bgRaised: '#1b1d20',
+    bgButton: '#212428',
+    bgHover: '#212428',
+    bgStrong: '#2b2f34',
+    bgTrack: '#1b1d20',
+    border: '#33373d',
+    borderControl: '#6b7078',
+    text: '#ededee',
+    textSecondary: '#babdc2',
+    textDisabled: '#8c9097',
+    // Neutral graphite grounds so status colours carry the colour: green for good, yellow for warning, rose-red for
+    // error, violet for info, each clear of the sky accent and always with a word or dot.
+    success: '#4ade80',
+    successBg: '#0f2619',
+    successBorder: '#2a5a3a',
+    rowSelectedHover: '#173a26',
     warning: '#facc15',
     warningBg: '#2a2410',
     warningBorder: '#5c5020',
     error: '#ff6b81',
     errorBg: '#2a1418',
     errorBorder: '#5c2430',
-    info: '#7ea2b8',
-    infoBg: '#142028',
-    infoBorder: '#2c4250',
-    tooltipBg: '#2a3135',
-    tooltipText: '#f1efe7',
-    primaryShadow: '0 0 0 1px rgba(251,146,60,.4), 0 8px 24px -8px rgba(251,146,60,.55)',
-    defaultShadow: 'inset 0 1px 0 rgba(241,239,231,.1), 0 4px 12px -4px rgba(0,0,0,.9)',
+    info: '#c4b5fd',
+    infoBg: '#1d1a33',
+    infoBorder: '#40366b',
+    tooltipBg: '#33373d',
+    tooltipText: '#ededee',
+    primaryShadow: '0 0 0 1px rgba(56,189,248,.4), 0 8px 24px -8px rgba(56,189,248,.55)',
+    defaultShadow: 'inset 0 1px 0 rgba(237,237,238,.1), 0 4px 12px -4px rgba(0,0,0,.9)',
     dangerShadow: '0 8px 24px -8px rgba(255,107,129,.55)',
   },
   light: {
-    brand: '#f97316',
-    brandHover: '#fb923c',
-    onBrand: '#090b0c',
-    accent: '#c2410c',
-    accentHover: '#9a3412',
+    brand: '#0369a1',
+    brandHover: '#075985',
+    onBrand: '#ffffff',
+    accent: '#075985',
+    accentHover: '#0c4a6e',
     onSolid: '#ffffff',
-    bgPage: '#f4f5f0',
+    bgPage: '#eef0f2',
     bgSurface: '#ffffff',
-    bgRaised: '#f4f5f0',
-    bgButton: '#eef0ec',
-    bgHover: '#eceee8',
-    bgStrong: '#e2e6da',
-    bgTrack: '#eceee9',
-    border: '#d6dad0',
-    borderControl: '#8a9188',
-    text: '#101416',
-    textSecondary: '#4a5256',
-    textDisabled: '#6b7377',
-    success: '#1f7a3a',
+    bgRaised: '#f4f5f6',
+    bgButton: '#eceef0',
+    bgHover: '#e7e9ec',
+    bgStrong: '#dcdfe3',
+    bgTrack: '#e7e9ec',
+    border: '#cdd1d6',
+    borderControl: '#868b92',
+    text: '#141618',
+    textSecondary: '#3e434a',
+    textDisabled: '#5c6168',
+    success: '#166534',
     successBg: '#e6f4ea',
     successBorder: '#a8d5b5',
     rowSelectedHover: '#d6ecdc',
@@ -76,10 +76,10 @@ const palettes = {
     error: '#be123c',
     errorBg: '#fff1f2',
     errorBorder: '#fecdd3',
-    info: '#2f5f7a',
-    infoBg: '#e8f2f8',
-    infoBorder: '#b3d3e6',
-    tooltipBg: '#15191b',
+    info: '#5b3fb5',
+    infoBg: '#f1edfc',
+    infoBorder: '#cbbff0',
+    tooltipBg: '#1b1d20',
     tooltipText: '#ffffff',
     primaryShadow: '0 1px 2px rgba(16,24,20,.08)',
     defaultShadow: '0 1px 2px rgba(16,24,20,.06)',
@@ -89,11 +89,13 @@ const palettes = {
 
 // Status colours for inline props (Badge dots, Progress, Statistic, Timeline); they follow the active theme.
 /** The browser's title-bar colour (`<meta name="theme-color">`), the page background of each theme. */
-export const THEME_COLOR: Record<ThemeMode, string> = { dark: '#101416', light: '#ffffff' }
+export const THEME_COLOR: Record<ThemeMode, string> = { dark: '#151719', light: '#ffffff' }
 
 export const tone = {
   positive: 'var(--positive)',
   warning: 'var(--warning)',
+  /** The bright yellow for bars and stripes; `warning` is the text colour. */
+  warningFill: 'var(--warning-fill)',
   error: 'var(--error)',
   muted: 'var(--text-secondary)',
   disabled: 'var(--text-disabled)',
@@ -132,7 +134,7 @@ export function buildTheme(mode: ThemeMode): ThemeConfig {
       colorBorderSecondary: p.border,
       colorSplit: p.border,
       borderRadius: 12,
-      borderRadiusLG: 16,
+      borderRadiusLG: 20,
       borderRadiusSM: 10,
       controlHeight: 32,
       fontSize: 14,
@@ -175,7 +177,7 @@ export function buildTheme(mode: ThemeMode): ThemeConfig {
         activeBarBorderWidth: 0,
       },
       Button: {
-        // Primary buttons are the tangerine brand fill: dark text on dark, white text on light.
+        // Primary buttons are the sky brand fill with dark text on dark and white on light.
         colorPrimary: p.brand,
         colorPrimaryHover: p.brandHover,
         colorPrimaryActive: p.brandHover,
@@ -222,7 +224,7 @@ export function buildTheme(mode: ThemeMode): ThemeConfig {
       Descriptions: { labelColor: p.textSecondary, itemPaddingBottom: 12 },
       Progress: { remainingColor: p.bgTrack },
       Tooltip: { colorTextLightSolid: p.tooltipText, colorBgSpotlight: p.tooltipBg },
-      // Orange box with an on-brand tick; the global borderRadiusSM (10) would turn the 16 px box into a circle.
+      // Sky box with an on-brand tick; the global borderRadiusSM (10) would turn the 16 px box into a circle.
       Switch: { colorPrimary: p.brand, colorPrimaryHover: p.brandHover },
       Checkbox: { colorPrimary: p.brand, colorPrimaryHover: p.brandHover, colorWhite: p.onBrand, borderRadiusSM: 4 },
     },

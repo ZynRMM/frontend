@@ -2,7 +2,6 @@
 // The PickFirst `what` phrases follow 'Chọn một thiết bị để …', e.g. 'Chọn một thiết bị để mở terminal'.
 const vi: Record<string, string> = {
   // src/pages/remote-terminal/TerminalPage.tsx
-  'Remote Terminal': 'Terminal',
   "Run a command through the device's own tunnel. Every command is written to the audit log.":
     'Chạy lệnh qua tunnel riêng của thiết bị. Mọi lệnh đều được ghi vào nhật ký kiểm tra.',
   'open a terminal on': 'mở terminal',
@@ -11,28 +10,31 @@ const vi: Record<string, string> = {
     'Thử whoami, hostname, uptime, df, ipconfig, ls hoặc get-service.',
   Shell: 'Shell',
 
-  // src/pages/remote-services/ServicesPage.tsx
-  Service: 'Dịch vụ',
-  Port: 'Cổng',
+  // src/pages/remote-docker/DockerPage.tsx
   Status: 'Trạng thái',
   running: 'Đang chạy',
   stopped: 'Đã dừng',
-  Address: 'Địa chỉ',
   Actions: 'Thao tác',
-  'Address copied': 'Đã sao chép địa chỉ',
-  'Copy failed. Select the address and copy it manually.': 'Không sao chép được. Hãy chọn địa chỉ và sao chép thủ công.',
-  'Copy link': 'Sao chép liên kết',
-  Open: 'Mở',
-  'Remote Service': 'Dịch vụ',
-  "Open web apps running on a device — Grafana, an internal dashboard — through the panel's proxy.":
-    'Mở các ứng dụng web đang chạy trên thiết bị (Grafana, dashboard nội bộ…) qua proxy của panel.',
-  'list the web apps on': 'liệt kê ứng dụng web',
-  'Web apps on {host}': 'Ứng dụng web trên {host}',
-  "The service list didn't load. {reason}": 'Không tải được danh sách dịch vụ. {reason}',
-  'No web app is listening on {host}.': 'Không có ứng dụng web nào đang lắng nghe trên {host}.',
+  Docker: 'Docker',
+  Details: 'Chi tiết',
+  Image: 'Image',
+  'Container': 'Container',
+  'Ports': 'Cổng',
+  'paused': 'Tạm dừng',
+  'Restart': 'Khởi động lại',
+  'Stop': 'Dừng',
+  'Start': 'Bật',
+  'Restarting a container': 'Khởi động lại container',
+  'Stopping a container': 'Dừng container',
+  'Starting a container': 'Bật container',
+  'See the containers on a device and start, stop or restart them.': 'Xem các container trên thiết bị và bật, dừng hoặc khởi động lại chúng.',
+  'list the containers on': 'liệt kê container',
+  'Containers on {host}': 'Container trên {host}',
+  "The container list didn't load. {reason}": 'Không tải được danh sách container. {reason}',
+  'No containers on {host}.': 'Không có container nào trên {host}.',
 
   // src/pages/remote-files/FilesPage.tsx
-  'Remote Files': 'Tệp & Thư mục',
+  'File Explorer': 'Trình quản lý tệp',
   'Copy files between two devices, each through its own agent tunnel.':
     'Sao chép tệp giữa hai thiết bị, mỗi thiết bị qua tunnel agent riêng.',
   'Browse, download and upload files on a device through its agent tunnel.':

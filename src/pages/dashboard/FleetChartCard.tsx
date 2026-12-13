@@ -7,9 +7,12 @@ import { userMessage } from '../../services/http'
 import { deviceMetricsQuery } from '../../services/queries'
 import type { TimeRange } from '../../types/dashboard'
 import type { Device } from '../../types/device'
-import { THRESHOLDS } from '../../utils/devices'
+import { THRESHOLDS, usageLevel, type UsageLevel } from '../../utils/devices'
 import { formatDateTime, MINUTE } from '../../utils/time'
 import UsageChart from '../device-detail/UsageChart'
+
+// Same three steps as the Device summary bars: grey, then yellow within 15 points of the threshold, then red.
+const LEVEL_COLOR: Record<UsageLevel, string> = { ok: tone.disabled, high: tone.warningFill, over: tone.error }
 
 type Metric = 'cpu' | 'ram' | 'disk'
 
@@ -118,7 +121,7 @@ export default function FleetChartCard({ devices }: { devices: Device[] }) {
                   percent={s.n}
                   size="small"
                   showInfo={false}
-                  strokeColor={s.n >= THRESHOLDS[metric] ? tone.error : tone.disabled}
+                  strokeColor={LEVEL_COLOR[usageLevel(s.n, metric)]}
                   aria-label={s.label}
                 />
                 {s.sub && <span className="sub">{s.sub}</span>}

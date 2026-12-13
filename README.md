@@ -22,14 +22,14 @@ Every screen is built, and every screen calls the real Zyn Server API. Zyn Serve
 | Dashboard | yes | missing |
 | Devices (list, detail with processes and performance, enrollment) | yes | `GET /devices`, `GET /devices/{host}`, `GET /devices/{host}/metrics`, `GET /devices/{host}/processes` — live; the rest missing |
 | Groups | yes | missing |
-| Remote Terminal, Files, Service | yes | missing |
+| Terminal, File Explorer, Docker | yes | missing |
 | Alerts, Rules, Channels | yes | missing |
 | Users & Access | yes | missing |
 | Enrollment tokens | yes | `GET · POST · DELETE /enrollment-tokens` — live, System only; the enrollment itself (an agent presenting a token) is not built |
 
 ## Demo mode
 
-**Explore the demo** on the sign-in page opens the whole console against a sample fleet of 12
+**Try the demo** on the sign-in page opens the whole console against a sample fleet of 12
 machines, with no backend and no password.
 
 It works by swapping the shared axios adapter ([`src/services/demo.ts`](src/services/demo.ts)) for
@@ -107,7 +107,7 @@ These are the endpoints the app calls today:
 
 | Method | Endpoint |
 |---|---|
-| POST | `/api/log-in` → Zyn Server `/log-in` (`{ email, password }` → `{ id, kind: telegram|discord|email|webhook, name?, role }`, an 8-hour JWT set as the HttpOnly, SameSite=Strict `session` cookie; without `name` the header shows the part of the email before the @; `role` is `System` or `User`, and anything else counts as User, who never sees the System account section) |
+| POST | `/api/log-in` → Zyn Server `/log-in` (`{ email, password }` → `{ id, name?, role }`, an 8-hour JWT set as the HttpOnly, SameSite=Strict `session` cookie; without `name` the header shows the part of the email before the @; `role` is `System` or `User`, and anything else counts as User, who never sees the System account section) |
 | POST | `/api/log-out` → Zyn Server `/log-out` (clears the cookie) |
 | GET | `/api/devices` |
 | GET | `/api/devices/{host}` |
@@ -128,7 +128,7 @@ These are the endpoints the app calls today:
 | PATCH · DELETE | `/api/alerts/{id}` |
 | GET · POST | `/api/alert-rules` (`{ name, metric: cpu\|ram\|disk\|offline, threshold, minutes }`; delete drops the rule from every alert; placeholder name) |
 | PATCH · DELETE | `/api/alert-rules/{id}` |
-| GET · POST | `/api/alert-channels` (`{ kind: telegram|discord|email|webhook, name|kind: telegram|discord|email|webhook, name, enabled, chatId, botToken, webhookUrl, method: POST|PUT, headers: [{ name, value }], body,|email, name, enabled, chatId, botToken, webhookUrl, smtpHost, smtpPort, username, password, to }`; secrets are write-only, reads return `webhookTail` and `headerNames` instead, header values are never sent back and `headers` replaces them all; placeholder name) |
+| GET · POST | `/api/alert-channels` (`{ kind: telegram|email|teams, name, chatId, botToken }` for Telegram, `{ kind, name, smtpHost, smtpPort, username, password, to }` for email, `{ kind, name, webhookUrl }` for Microsoft Teams (a Workflows or Office 365 connector webhook); secrets are write-only and reads return `webhookTail` instead; placeholder name) |
 | PATCH · DELETE | `/api/alert-channels/{id}` (an omitted secret keeps the saved one; delete drops the channel from every alert) |
 | POST | `/api/alert-channels/{id}/test` (sends a test message) |
 | POST | `/api/devices/{host}/shell` refuses a command a rule matches with 403 `{ error }` (the reason the terminal shows) |

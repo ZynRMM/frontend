@@ -40,7 +40,7 @@ export default function FilesPage() {
   return (
     <div className="stack">
       <PageHeader
-        title={t('Remote Files')}
+        title={t('File Explorer')}
         subtitle={
           dual
             ? t('Copy files between two devices, each through its own agent tunnel.')

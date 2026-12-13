@@ -27,9 +27,7 @@ const ja: Record<string, string> = {
   Devices: 'デバイス',
   Groups: 'グループ',
   Remote: 'リモート',
-  'Remote Terminal': 'リモートターミナル',
-  'Remote Files': 'リモートファイル',
-  'Remote Service': 'リモートサービス',
+  'File Explorer': 'ファイルエクスプローラー',
   Alert: 'アラート',
   Alerts: 'アラート',
   Rules: 'ルール',
@@ -137,7 +135,7 @@ const ja: Record<string, string> = {
   'Signing in…': 'サインイン中…',
   'Back to sign in': 'サインインに戻る',
   or: 'または',
-  'Explore the demo': 'デモを試す',
+  'Try the demo': 'デモを試す',
 
   // src/pages/tokens/TokensPage.tsx
   'Token …{tail} revoked': 'トークン …{tail} を失効しました',

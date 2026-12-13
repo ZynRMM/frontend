@@ -15,7 +15,7 @@ import ProcessesPanel from './ProcessesPanel'
 const REMOTE = () => [
   { path: '/remote-terminal', short: t('Terminal') },
   { path: '/remote-files', short: t('Files') },
-  { path: '/remote-services', short: t('Service') },
+  { path: '/remote-docker', short: t('Docker') },
 ].map(({ path, short }) => ({ ...navItem(path), short }))
 
 type Tab = 'processes' | 'performance'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Device } from '../types/device'
-import { filterDevices, groupHealth, issuesOf, membershipChanges, reachable, summarize, triage } from './devices'
+import { filterDevices, groupHealth, issuesOf, membershipChanges, reachable, summarize, triage, usageLevel } from './devices'
 import { DAY, fromNow, MINUTE } from './time'
 
 const NOW = Date.parse('2026-11-03T12:00:00Z')
@@ -15,6 +15,17 @@ const base: Device = {
 }
 // Each test device gets its own ID from its host unless the test gives one.
 const dev = (patch: Partial<Device>): Device => ({ ...base, id: `d-${patch.host ?? base.host}`, ...patch })
+
+describe('usageLevel', () => {
+  it('turns high 15 points below the threshold and over at it', () => {
+    expect(usageLevel(74, 'cpu')).toBe('ok')
+    expect(usageLevel(75, 'cpu')).toBe('high')
+    expect(usageLevel(89, 'cpu')).toBe('high')
+    expect(usageLevel(90, 'cpu')).toBe('over')
+    expect(usageLevel(70, 'disk')).toBe('high')
+    expect(usageLevel(85, 'disk')).toBe('over')
+  })
+})
 
 describe('issuesOf', () => {
   it('flags metrics over thresholds', () => {

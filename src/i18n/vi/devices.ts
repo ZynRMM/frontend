@@ -76,8 +76,6 @@ const vi: Record<string, string> = {
   Hostname: 'Tên máy',
   'Hostname, IP, MAC…': 'Tên máy, IP, MAC…',
   'Search devices': 'Tìm kiếm thiết bị',
-  Version: 'Phiên bản',
-  Arch: 'Kiến trúc',
   Agent: 'Agent',
   Status: 'Trạng thái',
   Actions: 'Thao tác',
@@ -136,7 +134,6 @@ const vi: Record<string, string> = {
   // src/pages/device-detail/DeviceDetailPage.tsx
   Terminal: 'Terminal',
   Files: 'Tệp & Thư mục',
-  Service: 'Dịch vụ',
   'Device not found': 'Không tìm thấy thiết bị',
   'No enrolled device has the ID {id}.': 'Không có thiết bị đã đăng ký nào có ID {id}.',
 

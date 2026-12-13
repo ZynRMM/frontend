@@ -137,7 +137,7 @@ export default function LoginPage() {
             <div className="login-alt">
               <Divider plain>{t('or')}</Divider>
               <Button block onClick={exploreDemo}>
-                {t('Explore the demo')}
+                {t('Try the demo')}
               </Button>
             </div>
           </div>

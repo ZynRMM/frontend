@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createChannel, deleteAlertRule, deleteChannel, getAlerts, getChannels, updateChannel } from './alertService'
+import { createChannel, deleteAlertRule, deleteChannel, getAlerts, getChannels } from './alertService'
 import { createToken, deleteUser, getTokens, getUsers, revokeToken } from './adminService'
 import { install } from './demo'
 import { createGroup, deleteGroup, getDeviceMetrics, getDevices, getDiskForecast, getGroups, getProcesses, setAlias, setDeviceGroups } from './deviceService'
@@ -92,9 +92,9 @@ describe('demo mode', () => {
 
   it('never sends a channel secret back, and a deleted channel or rule leaves its alerts', async () => {
     const channel = await createChannel({
-      kind: 'discord',
+      kind: 'teams',
       name: 'Ops',
-      webhookUrl: 'https://discord.com/api/webhooks/123456/secret-AbCd',
+      webhookUrl: 'https://prod-12.westeurope.logic.azure.com/workflows/abc/triggers/manual?sig=secret-AbCd',
     })
     expect(channel).toMatchObject({ webhookTail: 'AbCd' })
     expect(JSON.stringify(await getChannels())).not.toContain('secret')
@@ -104,21 +104,6 @@ describe('demo mode', () => {
     const [after] = await getAlerts()
     expect(after.channelIds).not.toContain(alert.channelIds[0])
     expect(after.ruleIds).not.toContain(alert.ruleIds[0])
-  })
-
-  it('keeps webhook header values secret but shows their names', async () => {
-    const channel = await createChannel({
-      kind: 'webhook',
-      name: 'Hook',
-      method: 'PUT',
-      body: '{"text": "{message}"}',
-      webhookUrl: 'https://hooks.company.local/alerts?key=1234',
-      headers: [{ name: 'Authorization', value: 'Bearer top-secret' }],
-    })
-    expect(channel).toMatchObject({ method: 'PUT', headerNames: ['Authorization'] })
-    expect(JSON.stringify(await getChannels())).not.toContain('top-secret')
-    // Leaving headers out of an update keeps the saved ones.
-    expect(await updateChannel(channel.id, { name: 'Hook 2' })).toMatchObject({ name: 'Hook 2', headerNames: ['Authorization'] })
   })
 
   it('turns an unknown route into a message for people', async () => {

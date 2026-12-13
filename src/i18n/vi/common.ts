@@ -25,10 +25,8 @@ const vi: Record<string, string> = {
   Device: 'Thiết bị',
   Devices: 'Thiết bị',
   Groups: 'Nhóm',
-  Remote: 'Điều khiển',
-  'Remote Terminal': 'Terminal',
-  'Remote Files': 'Tệp & Thư mục',
-  'Remote Service': 'Dịch vụ',
+  Remote: 'Truy cập từ xa',
+  'File Explorer': 'Trình quản lý tệp',
   Alert: 'Cảnh báo',
   Alerts: 'Cảnh báo',
   Rules: 'Quy tắc',
@@ -136,7 +134,7 @@ const vi: Record<string, string> = {
   'Signing in…': 'Đang đăng nhập…',
   'Back to sign in': 'Quay lại đăng nhập',
   or: 'hoặc',
-  'Explore the demo': 'Dùng thử bản demo',
+  'Try the demo': 'Dùng thử bản demo',
 
   // src/pages/tokens/TokensPage.tsx
   'Token …{tail} revoked': 'Đã thu hồi token …{tail}',

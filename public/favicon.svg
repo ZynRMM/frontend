@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zyn: the fox on an orange tile. The tile is opaque, so one file reads on a light or a dark tab bar. LogoMark in src/components/Logo.tsx is the same drawing. -->
+  <!-- Zyn: the fox on a sky tile. The tile is opaque, so one file reads on a light or a dark tab bar. LogoMark in src/components/Logo.tsx is the same drawing. -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E8820A"/>
-      <stop offset=".5" stop-color="#F97316"/>
-      <stop offset="1" stop-color="#E1401B"/>
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset=".5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#0284C7"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <path fill="#fff" fill-rule="evenodd" d="M256 188.1L309.5 165.1L391.7 62L393.6 232L426.1 302.7L301.9 390.6L281.7 415.9L230.3 415.9L210.1 390.6L85.9 302.7L118.4 232L120.3 62L202.5 165.1ZM136.1 107.8L135 198L179.7 162.5ZM375.9 107.8L377 198L332.3 162.5ZM154.7 270.2L184.4 267.8L208.2 285.5L177.8 290.7ZM357.3 270.2L327.6 267.8L303.8 285.5L334.2 290.7Z"/>
-  <path fill="#16181A" d="M281.7 414.4L256 448L230.3 414.4Z"/>
+  <path fill="#04121A" fill-rule="evenodd" d="M256 188.1L309.5 165.1L391.7 62L393.6 232L426.1 302.7L301.9 390.6L281.7 415.9L230.3 415.9L210.1 390.6L85.9 302.7L118.4 232L120.3 62L202.5 165.1ZM136.1 107.8L135 198L179.7 162.5ZM375.9 107.8L377 198L332.3 162.5ZM154.7 270.2L184.4 267.8L208.2 285.5L177.8 290.7ZM357.3 270.2L327.6 267.8L303.8 285.5L334.2 290.7Z"/>
+  <path fill="#04121A" d="M281.7 414.4L256 448L230.3 414.4Z"/>
 </svg>

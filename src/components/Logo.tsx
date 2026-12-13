@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// The brand mark and lockup: the Zyn fox on an orange tile, the same drawing as public/favicon.svg (keep the two in
+// The brand mark and lockup: the Zyn fox on an sky tile, the same drawing as public/favicon.svg (keep the two in
 // step). The tile and the fox are fixed colours, so the mark reads on the sider, the sign-in page and the one-window
 // notice in both themes. Each instance takes its own gradient id: marks sharing one id would break when the first
 // one is hidden.
@@ -15,14 +15,14 @@ export function LogoMark({ size = 40 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true">
       <defs>
         <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E8820A" />
-          <stop offset=".5" stopColor="#F97316" />
-          <stop offset="1" stopColor="#E1401B" />
+          <stop offset="0" stopColor="#7DD3FC" />
+          <stop offset=".5" stopColor="#38BDF8" />
+          <stop offset="1" stopColor="#0284C7" />
         </linearGradient>
       </defs>
       <rect width="512" height="512" rx="112" fill={`url(#${gradient})`} />
-      <path fill="#fff" fillRule="evenodd" d={FOX} />
-      <path fill="#16181A" d={NOSE} />
+      <path fill="#04121A" fillRule="evenodd" d={FOX} />
+      <path fill="#04121A" d={NOSE} />
     </svg>
   )
 }

@@ -125,11 +125,10 @@ const param = (config: InternalAxiosRequestConfig, key: string) => String(config
 const id = () => Math.random().toString(36).slice(2, 10)
 
 // Like Zyn Server: secrets are kept server side and never sent back; a webhook keeps its last four characters.
-function stripSecrets<T extends Partial<ChannelInput>>({ botToken, webhookUrl, password, headers, ...rest }: T): Partial<AlertChannel> {
+function stripSecrets<T extends Partial<ChannelInput>>({ botToken, webhookUrl, password, ...rest }: T): Partial<AlertChannel> {
   void botToken
   void password
-  // Header names stay visible; their values are secrets too.
-  return { ...rest, ...(webhookUrl ? { webhookTail: webhookUrl.slice(-4) } : {}), ...(headers ? { headerNames: headers.map((h) => h.name) } : {}) }
+  return { ...rest, ...(webhookUrl ? { webhookTail: webhookUrl.slice(-4) } : {}) }
 }
 
 const routes: Route[] = [
@@ -234,7 +233,7 @@ const routes: Route[] = [
       return readDemoTransfer(decodeURIComponent(m[1]))
     },
   ],
-  ['get', /^\/devices\/([^/]+)\/services$/, (m) => seed.servicesOn(hostOf(decodeURIComponent(m[1])))],
+  ['get', /^\/devices\/([^/]+)\/containers$/, (m) => seed.containersOn(hostOf(decodeURIComponent(m[1])))],
 
   // ---- Admin ----
   ['get', /^\/enrollments$/, () => state.pending],

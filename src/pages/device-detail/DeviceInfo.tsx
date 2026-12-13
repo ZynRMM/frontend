@@ -3,12 +3,13 @@ import AgentVersion from '../../components/AgentVersion'
 import DeviceGroups from '../../components/DeviceGroups'
 import { t } from '../../i18n'
 import type { Device, DeviceGroup } from '../../types/device'
+import { osLabel } from '../../utils/devices'
 import { formatDateTime } from '../../utils/time'
 
 export default function DeviceInfo({ device: d, groups }: { device: Device; groups: DeviceGroup[] }) {
   const info: DescriptionsProps['items'] = [
     { key: 'host', label: t('Hostname'), children: d.host },
-    { key: 'os', label: t('Operating system'), children: `${d.os} ${d.osVersion} · ${d.osArchitecture}` },
+    { key: 'os', label: t('Operating system'), children: osLabel(d) },
     { key: 'ip', label: 'IP', children: d.ip },
     { key: 'mac', label: 'MAC', children: <code>{d.mac}</code> },
     { key: 'agent', label: t('Agent version'), children: <AgentVersion device={d} /> },

@@ -5,7 +5,15 @@ import { MINUTE } from './time'
 import { t } from '../i18n'
 
 // Default per-device alert thresholds (percent), as drawn on the device detail screen.
+/** OS, version and architecture as one line ("Windows 11 Pro 24H2 · x64"); the API keeps them as three fields. */
+export const osLabel = (d: Device) => `${d.os} ${d.osVersion} · ${d.osArchitecture}`
+
 export const THRESHOLDS = { cpu: 90, ram: 90, disk: 85 }
+
+/** How close a usage figure is to its alert threshold: over it, within 15 points of it ("high"), or below. */
+export type UsageLevel = 'ok' | 'high' | 'over'
+export const usageLevel = (value: number, metric: keyof typeof THRESHOLDS): UsageLevel =>
+  value >= THRESHOLDS[metric] ? 'over' : value >= THRESHOLDS[metric] - 15 ? 'high' : 'ok'
 
 /** One icon per usage metric, shared by the dashboard's stat cards and the Device summary headings, so a column is told by its icon as well as its word. */
 export const USAGE_ICON: Record<keyof typeof THRESHOLDS, IconName> = { cpu: 'chip', ram: 'pulse', disk: 'box' }

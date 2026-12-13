@@ -6,9 +6,7 @@ The app has since moved away from the canvas in places: a light theme, a more co
 sign-in page and logo. **This file records what the app does now.** Where the canvas and this file disagree,
 this file wins; where the code and this file disagree, fix one of them.
 
-Look in one line: **near-black (or warm off-white) UI with a single tangerine accent**, Geist type, soft 12–16 px
-corners, deep shadows and an orange glow on primary actions in dark. Built on **Ant Design 6** with plain antd
-`Layout` + `Menu` (the canvas names Ant Design 5 / ProLayout; v6 is used because it supports React 19 without a patch).
+Look in one line: **smoked glass on graphite**: neutral near-black (or pale grey) grounds with no tint, a blurred room image and a faint sky glow behind translucent blurred cards, sider and header; one sky accent, Geist type, 12–20 px corners, and a sky glow on primary actions in dark. Neutral grounds leave the status colours as the only strong colour on screen (Health comes first). The glass style is borrowed from the Verdelo template (inspiration only; no code or assets copied). The accent was lime, tangerine, mint and blue before graphite and sky (December 2026), picked from four measured options.
 
 Where things live:
 - `src/config/theme.ts`: both palettes and `buildTheme(mode)`, the antd theme. `tone.*` gives inline status colours.
@@ -19,48 +17,45 @@ Where things live:
 
 ## 1. Color
 
-One accent only (tangerine orange), and orange means **action**: buttons, links, the current selection. "Good" status (online,
-trusted, healthy) is a separate green, so a status never reads as a button. Status is never told by hue alone:
+One accent only (sky), and sky means **action**: buttons, links, the current selection. "Good" status (online,
+trusted, healthy) is a separate green, so a status never reads as a button (success is a true green, info a violet, and success always carries a dot or a word). Status is never told by hue alone:
 always with a word, a number or an icon.
 
 ### Base palette
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|
-| `brand` | `#fb923c` | `#f97316` | Orange fills: primary buttons, selected segment, checkbox, avatar, step numbers |
-| `brand-hover` | `#fdba74` | `#fb923c` | Primary button hover |
-| `on-brand` | `#090b0c` | `#090b0c` | Text and icons on the orange fill (8.7:1 / 7.0:1) |
-| `accent` | `#fb923c` | `#c2410c` | Orange as **text or line**: links, active tab, pagination, focus ring, active menu icon, card-title dot. antd `colorPrimary` |
-| `bg-page` | `#000000` | `#f4f5f0` | Page background |
-| `bg-surface` | `#101416` | `#ffffff` | Cards, sider, header |
-| `bg-raised` | `#151a1d` | `#f4f5f0` | Table header, row hover, input fill, icon buttons |
-| `bg-button` | `#1b2124` | `#eef0ec` | Default button fill (dark; light buttons are white) |
-| `bg-hover` | `#1b2124` | `#eceee8` | Menu item hover |
-| `bg-strong` | `#232b2f` | `#e2e6da` | Selected menu item; hover on buttons that sit on an already-hovered row; account button hover |
-| `bg-track` | `#151a1d` | `#eceee9` | Segmented track, progress track |
-| `border` | `#2a3135` | `#d6dad0` | Card borders, table dividers, header and sider rules |
-| `border-hover` | `#3a4247` | `#c3c8bd` | Card border on hover |
-| `border-control` | `#5f676b` | `#8a9188` | Inputs, selects, default buttons |
-| `text` | `#f1efe7` | `#101416` | Primary text |
-| `text-secondary` | `#a7adb0` | `#4a5256` | Labels, captions, breadcrumbs, idle menu items, offline rows |
-| `text-disabled` | `#7a8287` | `#6b7377` | Menu group titles, offline dot |
+| `brand` | `#38bdf8` | `#0369a1` | Sky fills: primary buttons, selected segment, checkbox, avatar, step numbers |
+| `brand-hover` | `#7dd3fc` | `#075985` | Primary button hover |
+| `on-brand` | `#04121a` | `#ffffff` | Text and icons on the sky fill |
+| `accent` | `#7dd3fc` | `#075985` | Sky as **text or line**: links, active tab, pagination, focus ring, active menu icon, card-title dot. antd `colorPrimary` |
+| `bg-page` | `#0b0c0e` | `#eef0f2` | Page background, under a faint fixed sky glow (`--page-glow`) and an out-of-focus server-room aisle (`public/bg-glass.svg`: graphite racks whose LEDs blur into sky-blue bokeh, cool light at the far end, a vignette and fine grain; an original drawing, not a photo; `body::before`, 45 % in both themes; light inverted to a pale room with `--photo-filter`) |
+| `bg-surface` | `#151719` | `#ffffff` | Solid surface (popups, inputs); cards use `--glass` (62 % dark, 78 % light), sider and header the denser `--glass-shell` (78 % / 88 %). Only sider, header and the login card get `backdrop-filter: blur(24px) saturate(1.4)`: behind a card there is only the already-blurred photo, and blurring it again dropped frames on scroll |
+| `bg-raised` | `#1b1d20` | `#f4f5f6` | Table header, row hover, input fill, icon buttons |
+| `bg-button` | `#212428` | `#eceef0` | Default button fill (dark; light buttons are white) |
+| `bg-hover` | `#212428` | `#e7e9ec` | Menu item hover |
+| `bg-strong` | `#2b2f34` | `#dcdfe3` | Selected menu item; hover on buttons that sit on an already-hovered row; account button hover |
+| `bg-track` | `#1b1d20` | `#e7e9ec` | Segmented track, progress track |
+| `border` | `#33373d` | `#cdd1d6` | Card borders, table dividers, header and sider rules |
+| `border-hover` | `#474c53` | `#b4b9bf` | Card border on hover |
+| `border-control` | `#6b7078` | `#868b92` | Inputs, selects, default buttons |
+| `text` | `#ededee` | `#141618` | Primary text |
+| `text-secondary` | `#babdc2` | `#3e434a` | Labels, captions, breadcrumbs, idle menu items, offline rows |
+| `text-disabled` | `#8c9097` | `#5c6168` | Menu group titles, offline dot |
 
-On dark one orange does both jobs: `#fb923c` reads at 8.2:1 on the surface. On light the roles split: the fill is a
-bright `#f97316` with dark text (a deep `#c2410c` fill with white text read as too heavy), and text and lines use
-`#c2410c` (5.2:1 on white, 4.7:1 on the page grey), the lightest orange that still reads as text. Light primary
-buttons get an `#ea580c` edge (3.6:1 on white), since the bright fill alone is 2.8:1 against a white card. The accent was lime (`#c7f36b`) until November 2026.
+On dark the fill is `#38bdf8` with dark text (8.9:1) and text and lines use the paler `#7dd3fc` (11:1 on the surface). On light the fill is `#0369a1` with white text (5.9:1), and text and lines use the deeper `#075985` (7.4:1 on white); light primary buttons carry a `#075985` edge. Every pair here was measured on the glass composited over the page.
 
 ### Semantic (status) sets: background / border / text
 
 | Status | Dark | Light | Examples |
 |---|---|---|---|
-| Success | `#12261a` / `#2e5a3a` / `#7fd88f` | `#e6f4ea` / `#a8d5b5` / `#1f7a3a` | Online, exit 0, running process, Active token (`tone.positive`) |
+| Success | `#0f2619` / `#2a5a3a` / `#4ade80` | `#e6f4ea` / `#a8d5b5` / `#166534` | Online, exit 0, running process, Active token (`tone.positive`) |
 | Warning | `#2a2410` / `#5c5020` / `#facc15` | `#fefce8` / `#fde68a` / `#854d0e` | Disk almost full, outdated agent |
 | Error | `#2a1418` / `#5c2430` / `#ff6b81` | `#fff1f2` / `#fecdd3` / `#be123c` | High CPU/RAM, exit 1, a failed command |
-| Info | `#142028` / `#2c4250` / `#7ea2b8` | `#e8f2f8` / `#b3d3e6` / `#2f5f7a` | Group tag, running job |
+| Info | `#1d1a33` / `#40366b` / `#c4b5fd` | `#f1edfc` / `#cbbff0` / `#5b3fb5` | Group tag, running job |
 | Neutral | `bg-raised` / `border-control` / `text-secondary` | same roles | Offline status and offline notices, free-form tag, "Heartbeat lost" |
 
-Warning is yellow and error rose-red so neither reads as the orange accent (amber and coral were too close to it).
+Warning is yellow and error rose-red so neither reads as the sky accent; info is violet so a group tag is not mistaken for a link.
 Every text colour above clears 4.5:1 on the surface it sits on, in both themes. Check a new one before using it.
 
 ### Theme switching
@@ -69,9 +64,9 @@ Every text colour above clears 4.5:1 on the surface it sits on, in both themes. 
 - An inline script in `index.html` sets `<html data-theme>` before the first paint, so a light visit never flashes black.
 - Switching animates: the new theme spreads as a circle from the toggle (View Transitions API, 550 ms,
   `cubic-bezier(0.2, 0, 0, 1)`). Browsers without the API, and reduced-motion users, switch instantly.
-- `ThemeProvider` also sets `<meta name="theme-color">` (`#101416` dark, `#ffffff` light) for the window title bar.
+- `ThemeProvider` also sets `<meta name="theme-color">` (`#151719` dark, `#ffffff` light) for the window title bar.
 
-**Other differences in light**: shadows are soft with no glows; code blocks stay dark (`#101416`); tooltips are dark with white text.
+**Other differences in light**: shadows are soft with no glows; code blocks stay dark (`#151719`); tooltips are dark with white text.
 
 ---
 
@@ -101,7 +96,7 @@ Nothing is smaller than 12 px.
 
 ## 3. Shape, spacing, size, elevation
 
-**Radius**: 12 px base (buttons, inputs, menu items, icon buttons, code) · 16 px large (cards, alerts, sign-in card)
+**Radius**: 12 px base (buttons, inputs, menu items, icon buttons, code) · 20 px large (cards, alerts, sign-in card)
 · 10 px small (tags, segmented items) · 8 px row icon buttons · 50 % avatar and dots · 3 px card-title dot.
 
 **Spacing**: one compact 4 px scale for the whole app, sign-in included.
@@ -117,10 +112,10 @@ Nothing is smaller than 12 px.
   links) keep their drawn size and get an invisible `::before` that extends the hit area by 6 px on each side.
 
 **Elevation and effects** (not antd defaults; they live in `theme.ts` and `index.css`)
-- Card (dark): `inset 0 1px 0 rgba(241,239,231,.06), 0 24px 48px -16px rgba(0,0,0,.9)`;
-  light: `0 1px 0 rgba(16,20,22,.04), 0 24px 48px -16px rgba(16,20,22,.18)`.
+- Card (dark): `inset 0 1px 0 rgba(232,243,238,.07), 0 24px 48px -16px rgba(0,0,0,.8)`;
+  light: `0 1px 0 rgba(14,23,20,.04), 0 24px 48px -16px rgba(14,23,20,.16)`.
 - Header (dark): `0 1px 0 rgba(241,239,231,.04), 0 12px 24px -12px rgba(0,0,0,.8)`.
-- Primary button glow (dark): `0 0 0 1px rgba(199,243,107,.4), 0 8px 24px -8px rgba(199,243,107,.55)`.
+- Primary button glow (dark): `0 0 0 1px rgba(56,189,248,.4), 0 8px 24px -8px rgba(56,189,248,.55)`.
 - Focus: `outline: 2px solid` accent, `outline-offset: 2px`, on `:focus-visible`.
 
 **Motion** (everything is switched off under `prefers-reduced-motion`)
@@ -128,6 +123,7 @@ Nothing is smaller than 12 px.
 - Page enter: on every navigation the page's top-level blocks rise 8 px and fade in, 320 ms
   `cubic-bezier(0.2, 0.8, 0.2, 1)`, 40 ms apart (capped at 160 ms). Filter and paging changes don't replay it.
 - The page spinner shows only if loading lasts longer than 150 ms.
+- A device page opened from the fleet list draws at once: `deviceQuery` takes the list's copy as `initialData` and refetches behind it only when that copy is stale.
 - Overlays (drawer, dropdown, modal) use antd's own motion.
 
 ---
@@ -144,7 +140,7 @@ Nothing is smaller than 12 px.
 | `colorBgLayout` / `colorBgContainer` | `bg-page` / `bg-surface` |
 | `colorBgElevated` | `bg-raised` dark, `bg-surface` light |
 | `colorBorder` / `colorBorderSecondary` | `border-control` / `border` |
-| `borderRadius` / `LG` / `SM` | 12 / 16 / 10 |
+| `borderRadius` / `LG` / `SM` | 12 / 20 / 10 |
 | `controlHeight` / `fontSize` | 32 / 14 |
 | `Layout` | sider and header `bg-surface`, header 56, padding `0 24px` |
 | `Menu` | 13 px, item 32, radius 12, margin `2px 8px`, padding 12, hover `bg-hover`, selected `bg-strong` |
@@ -157,11 +153,12 @@ Nothing is smaller than 12 px.
 | `Tag` | default `bg-raised` / `text-secondary`, 12 px; `variant="outlined"` set once on `ConfigProvider` |
 
 Gotchas:
-- `colorTextLightSolid` is dark in dark mode (text on the bright orange), so `Tooltip.colorTextLightSolid` and
+- `colorTextLightSolid` is dark in dark mode (text on the bright sky), so `Tooltip.colorTextLightSolid` and
   `Layout.triggerColor` are reset.
 - The checkbox tick uses `colorWhite` (reset to `#090b0c`), and `Checkbox.borderRadiusSM` is 4, or the
   global 10 px turns the box into a circle.
 - antd fades a loading button to 65 % opacity; the devices status button resets that, or its word fails contrast.
+- The status button keeps one width (`min-width: 8em`, fits the longest word in all three languages) and puts its dot in antd's `icon` slot, so the spinner swaps in place instead of animating its width open: a row turning Online or Offline never jolts the column. The change is still seen: colours cross-fade over 300 ms, the new dot grows in and the word fades up (`status-dot-in`, `status-label-in`); reduced motion turns both off.
 
 ---
 
@@ -174,7 +171,7 @@ Gotchas:
   `Zyn - Sign in` on the sign-in page), in the current language.
 - Header 56, `bg-surface`, bottom border: breadcrumb on the left (`Zyn / Page`, current page in `text`); on the right a
   240 px search (hidden under 576 px), the language select (144 px: a 20 × 14 flag from `src/assets/flags` + English / Tiếng Việt / 日本語; below 992 px a 64 px box with only the flag, the name kept in the page for screen readers and the open list still naming each language, since the other tools had squeezed the breadcrumb to nothing and the page overflowed near 576 px; switching redraws every screen in place, no reload),
-  the theme toggle and the account button (28 px orange avatar + name; the menu holds
+  the theme toggle and the account button (28 px sky avatar + name; the menu holds
   the email and "Sign out").
 - The breadcrumb never wraps: the last crumb is cut with an ellipsis, and under 700 px the "Zyn" root is dropped.
 - Page body: padding 20, vertical stack, gap 12.
@@ -191,18 +188,15 @@ Gotchas:
 ## 6. Components
 
 ### Logo (`src/components/Logo.tsx`)
-- `LogoMark`: the Zyn fox on an orange tile. The tile is a rounded square (radius 112 of 512) with a vertical gradient
-  from `#E8820A` through `#F97316` to `#E1401B`. The fox is a flat white faceted head with its eyes cut out, so the
-  gradient shows through, and a `#16181A` nose. All colours are fixed, so it reads on any ground in both themes; each
-  instance takes its own gradient id.
-- `Logo`: mark + "Zyn" (the "in" in `accent`). Sider uses 24 px, sign-in 40 px.
+- `LogoMark`: the Zyn fox on a sky tile. The tile is a rounded square (radius 112 of 512) with a vertical gradient from `#7DD3FC` through `#38BDF8` to `#0284C7`. The fox is a flat near-black (`#04121A`) faceted head with its eyes cut out, so the gradient shows through, and a nose of the same colour. All colours are fixed, so it reads on any ground in both themes; each instance takes its own gradient id.
+- `Logo`: mark + "Zyn" (the "yn" in `accent`). Sider uses 24 px, sign-in 40 px.
 
 ### Favicon and app icons
 - `public/favicon.svg`: the same tile and fox on a 512 viewBox. The tile is opaque, so one file reads on light and dark tab bars.
 - `pwa-192.png`, `pwa-512.png`: the same icon as it is, with transparent corners.
   `pwa-maskable-512.png`: a full-bleed gradient (no rounded corners, because a launcher cuts its own shape) with the fox at 84 %
   of its size, so the ear tips stay inside the 80 % safe zone Android crops to.
-  Manifest `background_color` is `#f97316`, the tile's middle stop, so the splash never shows the icon as a box; `theme_color` is `#ffffff`.
+  Manifest `background_color` is `#38bdf8`, the tile's middle stop, so the splash never shows the icon as a box; `theme_color` is `#ffffff`.
 
 ### Sider menu
 - Logo row 56 tall with a bottom `border`, padding `0 20px`, so it lines up with the header.
@@ -215,7 +209,7 @@ Gotchas:
 ### Buttons
 | Variant | Look | Hover |
 |---|---|---|
-| Primary | `brand` fill, `on-brand` text, 600; orange glow in dark, `#ea580c` edge in light | `brand-hover` |
+| Primary | `brand` fill, `on-brand` text, 600; sky glow in dark, `#075985` edge in light | `brand-hover` |
 | Default | dark: `bg-button` fill; light: white; `border-control` border | border and text turn `accent` |
 | Danger | antd danger, for destructive actions only; always confirmed (Popconfirm) | |
 | Icon (row actions) | 28×28, transparent, `text-secondary`, `aria-label` required | `bg-strong`, `text` |
@@ -232,8 +226,8 @@ Form labels sit above fields.
 Track `bg-track`, padding 2, fully rounded (pill) track and selected item. Selected: `brand` fill, `on-brand`, 600.
 
 ### Card
-`bg-surface`, 1 px `border`, radius 16, card shadow. Header 44 with bottom border; title 14/600 prefixed by an
-8×8 `accent` square (radius 3, orange glow in dark); optional link on the right ("All devices").
+glass (`--glass` + blur), 1 px `border`, radius 20, card shadow. Header 44 with bottom border; title 14/600 prefixed by an
+8×8 `accent` square (radius 3, sky glow in dark); optional link on the right ("All devices").
 A table that ends a card is clipped to the card's bottom corners.
 
 ### Dashboard (triage first)
@@ -244,13 +238,12 @@ A table that ends a card is clipped to the card's bottom corners.
   12 px, top rule) for the context line. The figure is plain text, in `error` red when an average is at or over its alert threshold. The cards: Average CPU, RAM and Disk over the online devices ("Peak 94% on HOST" in the footer); Average Network I/O (in plus out in Mbps, "In x · Out y", the latest sample of
   each online device from the last hour). There is no latency or reconnect card: Zyn Server does not store either yet.
 - **Usage over time** (full width): CPU / RAM / Disk and 1h / 24h / 7d switches, one line for the average of every
-  device the user can see (`--series-1`), a column on the right with Now, Average, Peak (with the time it happened) and Lowest for the line shown, each with a bar on the 0-100 % scale (grey, red at the alert threshold) (under the chart as a row of four below 992 px), a legend with the value now, a y scale that fits the data (10, 20, 25, 40, 50, 60, 80 or 100 %), and a dashed
+  device the user can see (`--series-1`), a column on the right with Now, Average, Peak (with the time it happened) and Lowest for the line shown, each with a bar on the 0-100 % scale (grey, yellow within 15 points of the alert threshold, red at it: the same `usageLevel` steps) (under the chart as a row of four below 992 px), a legend with the value now, a y scale that fits the data (10, 20, 25, 40, 50, 60, 80 or 100 %), and a dashed
   line at the default alert threshold when it is on the scale. Zyn Server has no fleet-wide history, so the page reads `/devices/{id}/metrics` for each device and
   averages them point by point (each device's points are snapped to the range's step first, since agents report on
   their own clocks); "Loaded n of m devices" shows while they arrive.
 - **Device summary** (full width): every device, online ones first (busiest CPU first), as Device (links to its
-  page), Status (Online or Offline: a device has no other state), CPU, RAM and Disk as a bar filling the cell behind its bold value (one object: a value beside a bar was read as the neighbouring column's; the fill is a 28 % tint so the value stays about 9:1, and turns a 30 % red tint over the
-  default alert threshold; each heading has its own icon, the same ones as the stat cards above; "—" while offline, since the numbers are stale), Network ("In x · Out y" Mbps, the latest
+  page), Status (Online or Offline: a device has no other state), CPU, RAM and Disk as a bar filling the cell behind its bold value (one object: a value beside a bar was read as the neighbouring column's; the fill is a neutral 28 % tint at every level so the value stays about 9:1; the level is a 3 px strip along the fill's bottom edge, grey below, yellow (`--warning-fill`) within 15 points of the alert threshold and red at or over it, where a red warning icon also joins the value (red text on the tint would fall under 4.5:1); `usageLevel` in `utils/devices.ts`; each heading has its own icon, the same ones as the stat cards above; "—" while offline, since the numbers are stale), Network ("In x · Out y" Mbps, the latest
   sample of the last hour; a dash when the device has none). Every column sorts;
   pages at 8.
 - `--warning-fill` (`#facc15` dark, `#eab308` light) is the bright yellow for bars and stripes; `--warning` stays the
@@ -258,7 +251,7 @@ A table that ends a card is clipped to the card's bottom corners.
 
 ### Table
 - Header `bg-raised`, 12 px uppercase with an icon per column; rows hover `bg-raised`.
-- First column: bold link to detail, or name + 12 px secondary sub-line (Users). MAC and serial in mono `<code>`.
+- First column: bold link to detail, or name + 12 px secondary sub-line (Users). MAC and serial in mono `<code>` (Device information only; the Devices table has no MAC column).
 - Filters live in the column headers (antd filter dropdowns), not in a bar above.
 - Devices: an offline row drops to `text-secondary`. The Status column is a small outlined button with the word
   (Online: green text and border on `success-bg` with a solid dot; Offline: grey text, `border-control` border, no fill, a hollow ring. They differ in shape, not only hue. Offline is grey because a switched-off machine is not an error); clicking pings the agent, and it spins while waiting. The last column is three icon
@@ -271,7 +264,7 @@ A table that ends a card is clipped to the card's bottom corners.
 
 ### Charts (`pages/device-detail/UsageChart.tsx`)
 Hand-drawn SVG lines, 88 px tall, 2 px stroke, a 12 % area under a single series. Series colours `--series-1`
-(orange, dark `#e0702a`, light `#c2410c`) and `--series-2` (blue, dark `#3987e5`, light `#2a78d6`), checked with the
+(sky, dark `#38bdf8`, light `#0369a1`; not re-run through the dataviz validator) and `--series-2` (orange, dark `#fb923c`, light `#c2410c`), checked with the
 dataviz validator in both themes. Grid `border`; alert line dashed `text-secondary`; a mid-scale label and five time
 marks under each chart. Hover or tap shows a crosshair, an 8 px dot per series and a tooltip with the time and values.
 
@@ -281,7 +274,7 @@ Underline tabs: active = `accent` text + 2 px underline. Used on Device detail (
 ### Alert
 Radius 16, padding `8px 12px`, warning or error set, 16 px icon, message with links.
 
-### Remote Files: two devices
+### File Explorer: two devices
 - "Add a second device" (default button beside the picker) opens a second pane; the URL keeps it in `?with=`.
   Each pane has its own device picker and path; the second pane has a close button.
 - Files (not folders) get checkboxes. Ticking on one side clears the other, so only one arrow is primary.
@@ -345,9 +338,9 @@ Forms open in a drawer from the right (Enroll agent, New job, Create token, Crea
 screen in the drawer with a "Copy" button until the drawer closes.
 
 ### Channel icons (`src/components/ChannelIcon.tsx`, `src/assets/channels/*.svg`)
-Telegram, Discord and Email marks in their own colours, 16 px (12 px inside a tag). They sit beside the written type;
+Telegram, Email and Microsoft Teams marks in their own colours, 16 px (12 px inside a tag). The Teams mark is Simple Icons' path (CC0), white on a `#6264A7` rounded tile so it reads as solidly as the Telegram disc. They sit beside the written type;
 where only the channel name is written (Alerts' Send to tags) the icon carries the type as its alt text. Replace the
-three SVG files to change the marks; no code changes.
+SVG files to change the marks; no code changes.
 
 ### Dialogs with sections (Alerts, Rules, Channels)
 - 680 px modal, no antd footer: the form ends in its own row with Cancel / the primary on the right. Enter submits.
@@ -376,13 +369,13 @@ rename or delete a file) stay visible and toast "<Doing something> isn't availab
 ### Sign-in page (`/login`)
 `/login` is public; every other route sends a signed-out visitor there and returns them to the page they asked for.
 - Full-window artwork (`src/assets/zyn.svg`, the canvas's sign-in art, inlined by `LoginBackground.tsx`): a mesh
-  lattice, orange hubs (`--bm-lime`: `#fb923c` dark, `#ea580c` light), OS tiles with status dots, and packets travelling along routes to the panel (SMIL, hidden under
+  lattice, sky hubs (`--bm-lime`: `#7dd3fc` dark, `#0369a1` light), OS tiles with status dots, and packets travelling along routes to the panel (SMIL, hidden under
   reduced motion). It paints with `--bm-*` variables defined on `.login-bg`, mapped to theme tokens, so one file
   serves both themes.
 - Theme toggle top-right. Centred: the 40 px logo lockup, then a 400 px card (padding 16, gap 12) on the same scale as
   the rest of the app: 32 px controls, 14 px text.
 - Card: "Sign in" + "Manage all your devices in one place.", Email, Password with "Forgot password?" on its label row,
-  primary "Sign in" ("Signing in…" while sending), a divider "or", and a default "Explore the demo" button.
+  primary "Sign in" ("Signing in…" while sending), a divider "or", and a default "Try the demo" button.
 - "Forgot password?" turns the same card into "Reset password": the password row and the demo block fold away
   (250 ms height and fade), the heading fades in, the button reads "Send reset link", and "Back to sign in" folds in.
   Folded blocks are `inert`. Success shows "Check your inbox" without saying whether the account exists.
@@ -412,7 +405,7 @@ Add new ones there in the same style; don't mix in antd's icon set. No emoji.
 **Sider groups**
 - Overview: Dashboard
 - Device: Devices, Groups
-- Remote: Remote Terminal, Remote Files, Remote Service
+- Remote: Terminal, File Explorer, Docker
 - Alert: Alerts, Rules, Channels
 - System: Users & Access, Enrollment tokens
 
@@ -420,15 +413,15 @@ Add new ones there in the same style; don't mix in antd's icon set. No emoji.
 |---|---|---|
 | Sign in | `/login` | Sign-in card, password reset, demo entry |
 | Dashboard | `/dashboard` | Stat cards (average CPU, RAM, Disk and Network I/O); Usage over time (average of all devices); Device summary table |
-| Devices | `/devices` | Table with header filters (incl. Groups), an Alias column edited in place (`AliasEditor`, sortable), group tags with an edit picker, ping status, row remote actions; Manage groups (links to Groups); Enroll agent drawer |
+| Devices | `/devices` | Table with header filters (incl. Groups), one OS column that joins the API's three fields as "Windows 11 Pro 24H2 · x64" (`osLabel` in `utils/devices.ts`, shared with Device information; it keeps the OS filter), an Alias column edited in place (`AliasEditor`, sortable), group tags with an edit picker, ping status, row remote actions; Manage groups (links to Groups); Enroll agent drawer |
 | Groups | `/groups` | Table: group, devices, members (with an edit button that opens the Devices drawer), rename / delete; New group |
-| Device detail | `/devices/:id` (the device's ID; hostnames can repeat) | Back, hostname, alias (`AliasEditor`: muted text with the small edit button `DeviceGroups` uses, or a dashed "Add alias" button; renamed in place like a group, Enter or blur saves, Esc cancels, empty clears), the same Online / Offline status button as the Devices table (click to ping, offline included); Terminal (primary), Files, Service. A "Device information" card (hostname, OS, IP, MAC, agent version shown as in the Devices table by `AgentVersion`, uptime, enrolled at, Groups with the edit picker). Below it one card with two tabs, like Task Manager (`?tab=performance` keeps the second): **Processes (N)** (default; search, Name, PID, Status, User, CPU sorted high first, Memory, End task not supported yet; polls every 5 s only while open; a note while offline. Rows are grouped like Task Manager's apps: a process whose parent (`ppid`) is running and has the same name joins the parent's row, so `chrome.exe (12)` is one row with the group's total CPU and memory, the worst status among its members, and a chevron that opens its PIDs, indented; a parent with another name, a parent that has exited and a `ppid` of 0 stay on their own row. Search keeps a whole app when any member matches; `groupProcesses` in `utils/processes.ts`) and **Performance** (1h / 24h / 7d switch; CPU, RAM and Disk over time, 0–100 %, a dashed alert line at the lowest threshold among the alert rules that cover the device (`limitsFor`; no line for a metric no alert watches), hardware beside each name; Network with Received `--series-1` filled and Sent `--series-2`, Mbps on its own scale; y labels in a 56 px gutter, time marks on round local times, crosshair tooltip) |
-| Remote Terminal | `/remote-terminal?host=` | Device picker, shell, xterm.js |
-| Remote Files | `/remote-files?host=` (`&with=` for a second device) | One device: picker, file table, upload (not available yet). Two devices: two panes, copy and sync between them, Transfers |
-| Remote Service | `/remote-services?host=` | Device picker, web apps through the proxy |
+| Device detail | `/devices/:id` (the device's ID; hostnames can repeat) | Back, hostname, alias (`AliasEditor`: muted text with the small edit button `DeviceGroups` uses, or a dashed "Add alias" button; renamed in place like a group, Enter or blur saves, Esc cancels, empty clears), the same Online / Offline status button as the Devices table (click to ping, offline included); Terminal (primary), Files, Docker. A "Device information" card (hostname, OS, IP, MAC, agent version shown as in the Devices table by `AgentVersion`, uptime, enrolled at, Groups with the edit picker). Below it one card with two tabs, like Task Manager (`?tab=performance` keeps the second): **Processes (N)** (default; search, Name, PID, Status, User, CPU sorted high first, Memory, End task not supported yet; polls every 5 s only while open; a note while offline. Rows are grouped like Task Manager's apps: a process whose parent (`ppid`) is running and has the same name joins the parent's row, so `chrome.exe (12)` is one row with the group's total CPU and memory, the worst status among its members, and a chevron that opens its PIDs, indented; a parent with another name, a parent that has exited and a `ppid` of 0 stay on their own row. Search keeps a whole app when any member matches; `groupProcesses` in `utils/processes.ts`) and **Performance** (1h / 24h / 7d switch; CPU, RAM and Disk over time, 0–100 %, a dashed alert line at the lowest threshold among the alert rules that cover the device (`limitsFor`; no line for a metric no alert watches), hardware beside each name; Network with Received `--series-1` filled and Sent `--series-2`, Mbps on its own scale; y labels in a 56 px gutter, time marks on round local times, crosshair tooltip) |
+| Terminal | `/remote-terminal?host=` | Device picker, shell, xterm.js |
+| File Explorer | `/remote-files?host=` (`&with=` for a second device) | One device: picker, file table, upload (not available yet). Two devices: two panes, copy and sync between them, Transfers |
+| Docker | `/remote-docker?host=` | Device picker, a table of the device's containers (one column each for name, image in mono, state as a tag with a word, Docker's own status text, ports; Restart and Stop / Start, which say "isn't available yet") |
 | Alerts | `/alerts` | Table (alert, rules, applies to, send to with channel icons) with Edit and Delete; dialog sections: Rules (ticked cards), Devices (`ScopeFields`: all, groups or devices), Send to (channel cards), Message (template with insertable {device} {alias} {rule} {condition} {value} {groups} {time} and a live preview from a real device in scope). Add alert waits until a rule and a channel exist |
 | Rules | `/alert-rules` | Table (rule, condition, used by which alerts) with Edit and Delete; dialog: name and a Condition section (CPU / RAM / Disk / Offline cards, limit %, for at least N min, live sentence) |
-| Channels | `/alert-channels` | Table (channel, type with its brand icon, used by N alerts, Test with a Send test button, Actions with Edit and Delete); dialog: type (cards with the brand icon and name only, Telegram / Discord / Email / Webhook, fixed once saved), name, then per type: bot token + chat ID; webhook URL (a Discord one, or any address for Webhook, which also takes a method POST or PUT, custom headers whose values are write-only like secrets, and a JSON body with {message}); recipients, Gmail sender + app password, SMTP server and port (smtp.gmail.com:587). Secrets are write-only: on edit, an empty field keeps the saved one |
+| Channels | `/alert-channels` | Table (channel, type with its brand icon, used by N alerts, Test with a Send test button, Actions with Edit and Delete); dialog: type (cards with the brand icon and name only, Telegram / Email / Microsoft Teams, fixed once saved), name, then per type: bot token + chat ID; recipients, Gmail sender + app password, SMTP server and port (smtp.gmail.com:587); a Teams webhook URL, checked to be on a Microsoft host (`isTeamsWebhook`: `*.logic.azure.com`, `*.api.powerplatform.com`, `*.webhook.office.com`). Secrets are write-only: on edit, an empty field keeps the saved one |
 | Enrollment tokens | `/enrollment-tokens` | Create token (opens a Create token drawer, the form below plus, once created, the token with Copy token; the Devices page's Add a new agent drawer wraps the same form in three steps: two bordered sections, Valid for and Devices allowed, each a row of choice cards: 1 hour / 24 hours / 7 days, and 3 / Unlimited / Custom (a number field with a "devices" suffix); a live sentence under the Devices heading); table: the token shortened (first 8 and last 4 characters) with a Copy button, Active / Expired, Devices ("up to N" or Unlimited), expires, Copy and Revoke (with a confirm) |
 | Users & Access | `/users` | A read-only people table (name, email, role, Groups, Devices, Status, last sign-in) with one action, Edit, which opens the user page (`/users/:id`: account, sign-in switch, access picker, devices they reach, delete); Create user dialog (name, email, password; joins as User with no devices, access is granted on their page) |
 
@@ -438,12 +431,11 @@ Add new ones there in the same style; don't mix in antd's icon set. No emoji.
 
 Zyn Server wraps responses as `{ "data": ... }` on success and `{ "error": ... }` on failure. The app calls these today
 (all under `VITE_API_URL`, default `/api`): `/log-in` (its reply carries `role`, which decides who sees the System group), `/log-out`, `/forgot-password` (placeholder name), `/devices`
-and `/devices/{host}` with `/revoke`, `/shell`, `/files`, `/services`, `/enrollments`,
+and `/devices/{host}` with `/revoke`, `/shell`, `/files`, `/containers` (placeholder name), `/enrollments`,
 `/enrollment-tokens`, `/groups` (GET, POST, PATCH and DELETE `/groups/{id}`), `PUT /devices/{host}/groups`, `/devices/{host}/metrics?range=`, `/devices/{host}/processes`, `/sessions/summary`, `/disk-forecast`, `/users`, `/alerts`, `/alert-rules`, `/alert-channels`,
 `/file-transfers` (placeholder name; POST to start, GET to poll, DELETE to cancel). Zyn Server serves only `/log-in` and `/log-out` so far; README has the full table.
 
-Realtime is planned over WebSocket (`/ws/events`, `/ws/terminal/{id}`); internal web apps go
-through Zyn Server's reverse proxy at `/web/{agent}/{app}/*`.
+Realtime is planned over WebSocket (`/ws/events`, `/ws/terminal/{id}`).
 
 ---
 

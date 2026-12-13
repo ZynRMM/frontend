@@ -76,8 +76,6 @@ const ja: Record<string, string> = {
   Hostname: 'ホスト名',
   'Hostname, IP, MAC…': 'ホスト名、IP、MAC…',
   'Search devices': 'デバイスを検索',
-  Version: 'バージョン',
-  Arch: 'アーキテクチャ',
   Agent: 'エージェント',
   Status: 'ステータス',
   Actions: '操作',
@@ -136,7 +134,6 @@ const ja: Record<string, string> = {
   // src/pages/device-detail/DeviceDetailPage.tsx
   Terminal: 'ターミナル',
   Files: 'ファイル',
-  Service: 'サービス',
   'Device not found': 'デバイスが見つかりません',
   'No enrolled device has the ID {id}.': 'ID が {id} の登録済みデバイスはありません。',
 

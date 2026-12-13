@@ -46,7 +46,7 @@ export default function TerminalPage() {
   return (
     <div className="stack">
       <PageHeader
-        title={t('Remote Terminal')}
+        title={t('Terminal')}
         subtitle={t("Run a command through the device's own tunnel. Every command is written to the audit log.")}
         actions={
           <>

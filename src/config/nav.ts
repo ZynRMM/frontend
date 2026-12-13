@@ -18,9 +18,9 @@ const groups = (): NavGroup[] => [
   {
     title: t('Remote'),
     items: [
-      { icon: 'terminal', label: t('Remote Terminal'), path: '/remote-terminal' },
-      { icon: 'files', label: t('Remote Files'), path: '/remote-files' },
-      { icon: 'web', label: t('Remote Service'), path: '/remote-services' },
+      { icon: 'terminal', label: t('Terminal'), path: '/remote-terminal' },
+      { icon: 'files', label: t('File Explorer'), path: '/remote-files' },
+      { icon: 'box', label: t('Docker'), path: '/remote-docker' },
     ],
   },
   {

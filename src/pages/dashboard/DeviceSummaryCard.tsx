@@ -1,11 +1,11 @@
 import { useQueries } from '@tanstack/react-query'
 import { Card, Table, Tag, type TableProps } from 'antd'
 import { Link } from 'react-router'
-import { Th } from '../../components/Icon'
+import { Icon, Th } from '../../components/Icon'
 import { t } from '../../i18n'
 import { deviceMetricsQuery } from '../../services/queries'
 import type { Device, MetricPoint } from '../../types/device'
-import { THRESHOLDS, USAGE_ICON } from '../../utils/devices'
+import { USAGE_ICON, usageLevel } from '../../utils/devices'
 
 type Metric = 'cpu' | 'ram' | 'disk'
 
@@ -16,9 +16,10 @@ const mbps = (v: number) => `${v < 10 ? v.toFixed(1) : Math.round(v)} Mbps`
 function Meter({ device, metric }: { device: Device; metric: Metric }) {
   if (!device.online) return <span className="muted">—</span>
   const value = device[metric]
+  const level = usageLevel(value, metric)
   return (
     <span
-      className={`meter-cell${value >= THRESHOLDS[metric] ? ' is-over' : ''}`}
+      className={`meter-cell is-${level}`}
       role="meter"
       aria-label={`${device.host} ${metric}`}
       aria-valuenow={value}
@@ -27,7 +28,10 @@ function Meter({ device, metric }: { device: Device; metric: Metric }) {
       aria-valuetext={`${value}%`}
     >
       <span className="meter-fill" style={{ width: `${Math.min(value, 100)}%` }} />
-      <span className="meter-value">{value}%</span>
+      <span className="meter-value">
+        {level === 'over' && <Icon name="warning" size={12} />}
+        {value}%
+      </span>
     </span>
   )
 }

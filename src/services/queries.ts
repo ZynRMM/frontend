@@ -5,7 +5,8 @@ import { getTokens, getUsers } from './adminService'
 import { getAlertRules, getAlerts, getChannels } from './alertService'
 import { getRemoteSessions } from './dashboardService'
 import { getDevice, getDeviceMetrics, getDevices, getDiskForecast, getProcesses, getGroups, getPendingEnrollments } from './deviceService'
-import { getFiles, getServices, getTransfer } from './remoteService'
+import { getFiles, getContainers, getTransfer } from './remoteService'
+import { queryClient } from './queryClient'
 
 // Shared query keys, so every screen reading the same data hits the same cache entry.
 
@@ -25,7 +26,15 @@ export const devicesQuery = queryOptions({ queryKey: ['devices'], queryFn: empty
 
 export const groupsQuery = queryOptions({ queryKey: ['groups'], queryFn: emptyIfMissing(getGroups, []) })
 
-export const deviceQuery = (id: string) => queryOptions({ queryKey: ['devices', id], queryFn: () => getDevice(id) })
+// The fleet list already holds each device, so a device page opened from it draws at once and refreshes
+// behind the scenes only if that list is older than staleTime.
+export const deviceQuery = (id: string) =>
+  queryOptions({
+    queryKey: ['devices', id],
+    queryFn: () => getDevice(id),
+    initialData: () => queryClient.getQueryData(devicesQuery.queryKey)?.find((d) => d.id === id),
+    initialDataUpdatedAt: () => queryClient.getQueryState(devicesQuery.queryKey)?.dataUpdatedAt,
+  })
 
 export const deviceMetricsQuery = (id: string, range: TimeRange) =>
   queryOptions({
@@ -62,8 +71,8 @@ export const remoteSessionsQuery = queryOptions({
 export const filesQuery = (id: string, path: string) =>
   queryOptions({ queryKey: ['devices', id, 'files', path], queryFn: () => getFiles(id, path) })
 
-export const servicesQuery = (id: string) =>
-  queryOptions({ queryKey: ['devices', id, 'services'], queryFn: () => getServices(id) })
+export const containersQuery = (id: string) =>
+  queryOptions({ queryKey: ['devices', id, 'containers'], queryFn: () => getContainers(id) })
 
 // ---- Admin ----
 

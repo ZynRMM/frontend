@@ -1,77 +1,108 @@
 /* Design.md tokens per theme; antd components get the same values from theme.ts (buildTheme). */
 :root {
   color-scheme: dark;
-  --brand: #fb923c;
-  --on-brand: #090b0c;
-  --accent: #fb923c;
-  --bg-page: #000000;
-  --bg-surface: #101416;
-  --bg-raised: #151a1d;
-  --bg-strong: #232b2f;
-  --border: #2a3135;
-  --border-hover: #3a4247;
-  --border-control: #5f676b;
-  --text: #f1efe7;
-  --text-secondary: #a7adb0;
-  --text-disabled: #7a8287;
-  --success-bg: #12261a;
-  --positive: #7fd88f;
+  --brand: #38bdf8;
+  --on-brand: #04121a;
+  --accent: #7dd3fc;
+  --bg-page: #0b0c0e;
+  --bg-surface: #151719;
+  --bg-raised: #1b1d20;
+  --bg-strong: #2b2f34;
+  --border: #33373d;
+  --border-hover: #474c53;
+  --border-control: #6b7078;
+  --text: #ededee;
+  --text-secondary: #babdc2;
+  --text-disabled: #8c9097;
+  --success-bg: #0f2619;
+  --positive: #4ade80;
   --warning: #facc15;
   --warning-bg: #2a2410;
   --warning-fill: #facc15;
-  --series-1: #e0702a;
-  --series-2: #3987e5;
+  --series-1: #38bdf8;
+  --series-2: #fb923c;
   --series-3: #a78bfa;
   --error: #ff6b81;
-  --code-bg: #090b0c;
-  --code-text: #f1efe7;
-  --highlight-inset: inset 0 1px 0 rgba(241, 239, 231, 0.06);
-  --shadow-card: inset 0 1px 0 rgba(241, 239, 231, 0.06), 0 24px 48px -16px rgba(0, 0, 0, 0.9);
-  --shadow-header: 0 1px 0 rgba(241, 239, 231, 0.04), 0 12px 24px -12px rgba(0, 0, 0, 0.8);
-  --dot: #fb923c;
-  --glow-dot: 0 0 10px rgba(251, 146, 60, 0.6);
+  --code-bg: #08090a;
+  --code-text: #ededee;
+  --highlight-inset: inset 0 1px 0 rgba(237, 237, 238, 0.06);
+  /* Smoked glass on graphite: translucent surfaces over a blurred room and a faint sky glow. Neutral grounds, so
+     the status colours are the only strong colour on screen. */
+  --glass: rgba(21, 23, 25, 0.62);
+  --glass-shell: rgba(16, 17, 19, 0.78);
+  --glass-blur: blur(24px) saturate(1.4);
+  --page-glow: radial-gradient(900px 560px at 88% -8%, rgba(125, 211, 252, 0.1), transparent 62%),
+    radial-gradient(800px 560px at -6% 108%, rgba(56, 189, 248, 0.06), transparent 62%);
+  --shadow-card: inset 0 1px 0 rgba(237, 237, 238, 0.07), 0 24px 48px -16px rgba(0, 0, 0, 0.8);
+  --shadow-header: 0 1px 0 rgba(237, 237, 238, 0.04), 0 12px 24px -12px rgba(0, 0, 0, 0.7);
+  --dot: #7dd3fc;
+  --glow-dot: 0 0 10px rgba(125, 211, 252, 0.6);
+  --focus-ring: rgba(125, 211, 252, 0.3);
+  --photo-opacity: 0.45;
+  --photo-filter: none;
   --mono: 'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-/* Light theme: a bright orange fill with dark text; links, icons and focus use a deeper orange that reads on white. */
+/* Light theme: a deep sky fill with white text; links, icons and focus use a deeper sky still. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --brand: #f97316;
-  --accent: #c2410c;
-  --bg-page: #f4f5f0;
+  --brand: #0369a1;
+  --on-brand: #ffffff;
+  --accent: #075985;
+  --bg-page: #eef0f2;
   --bg-surface: #ffffff;
-  --bg-raised: #f4f5f0;
-  --bg-strong: #e2e6da;
-  --border: #d6dad0;
-  --border-hover: #c3c8bd;
-  --border-control: #8a9188;
-  --text: #101416;
-  --text-secondary: #4a5256;
-  --text-disabled: #6b7377;
+  --bg-raised: #f4f5f6;
+  --bg-strong: #dcdfe3;
+  --border: #cdd1d6;
+  --border-hover: #b4b9bf;
+  --border-control: #868b92;
+  --text: #141618;
+  --text-secondary: #3e434a;
+  --text-disabled: #5c6168;
   --success-bg: #e6f4ea;
-  --positive: #1f7a3a;
+  --positive: #166534;
   --warning: #854d0e;
   --warning-bg: #fefce8;
   --warning-fill: #eab308;
-  --series-1: #c2410c;
-  --series-2: #2a78d6;
+  --series-1: #0369a1;
+  --series-2: #c2410c;
   --series-3: #7c5cd6;
   --error: #be123c;
-  --code-bg: #101416;
-  --code-text: #f1efe7;
-  --highlight-inset: inset 0 0 0 1px rgba(16, 24, 20, 0.04);
-  --shadow-card: 0 1px 0 rgba(16, 20, 22, 0.04), 0 24px 48px -16px rgba(16, 20, 22, 0.18);
-  --shadow-header: 0 1px 0 rgba(16, 24, 20, 0.04);
-  --dot: #c2410c;
+  --code-bg: #151719;
+  --code-text: #ededee;
+  --highlight-inset: inset 0 0 0 1px rgba(20, 22, 24, 0.04);
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-shell: rgba(255, 255, 255, 0.88);
+  --page-glow: radial-gradient(900px 560px at 88% -8%, rgba(3, 105, 161, 0.08), transparent 62%),
+    radial-gradient(800px 560px at -6% 108%, rgba(3, 105, 161, 0.06), transparent 62%);
+  --shadow-card: 0 1px 0 rgba(20, 22, 24, 0.04), 0 24px 48px -16px rgba(20, 22, 24, 0.16);
+  --shadow-header: 0 1px 0 rgba(20, 22, 24, 0.04);
+  --dot: #075985;
   --glow-dot: none;
+  --focus-ring: rgba(7, 89, 133, 0.3);
+  --photo-opacity: 0.45;
+  /* The dark room, inverted: a pale grey wall instead of a dark wash over the page. */
+  --photo-filter: invert(1) hue-rotate(180deg) saturate(0.6);
 }
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: var(--page-glow) fixed, var(--bg-page);
   color: var(--text);
   /* Same stack as theme.ts, for text outside antd components. */
   font-family: Geist, 'Geist Fallback', -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, Roboto, Arial, sans-serif;
+}
+
+/* Soft-focus photo behind the glass (public/bg-glass.svg). Fixed, so the cards slide over it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/bg-glass.svg') center / cover no-repeat;
+  opacity: var(--photo-opacity);
+  filter: var(--photo-filter);
+  pointer-events: none;
 }
 
 /* Theme switch: ThemeProvider clips the new snapshot open as a circle, so drop the default cross-fade. */
@@ -100,6 +131,24 @@ code {
 
 body .app-sider {
   border-right: 1px solid var(--border);
+}
+
+/* Glass: the shell and cards let the page's glow show through. Layout paints its own colour, so clear it. */
+body .ant-layout {
+  background: transparent;
+}
+
+body .app-sider,
+body .app-header {
+  background: var(--glass-shell);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Cards are tinted, not blurred: what lies behind them is the already-blurred photo, so a backdrop blur
+   changed nothing you could see and dropped frames while scrolling (33 ms frames against 17 ms without). */
+body .ant-card {
+  background: var(--glass);
 }
 
 body .app-sider .ant-menu {
@@ -378,9 +427,9 @@ body .ant-card-head-title::before {
   box-shadow: var(--glow-dot);
 }
 
-/* Light theme: the bright orange fill is 2.8:1 against white, so primary buttons get a deeper edge (3.6:1). */
+/* Light theme: the deep sky fill is close to a white card, so primary buttons get a deeper edge. */
 :root[data-theme='light'] body .ant-btn-primary:not(:disabled) {
-  border-color: #ea580c;
+  border-color: #075985;
 }
 
 /* ---------- Dashboard ---------- */
@@ -812,6 +861,30 @@ body .status-btn.ant-btn-loading {
   opacity: 1;
 }
 
+/* One width for Online, Offline and the spinner, so a row turning over doesn't nudge the column. */
+body .ant-btn.status-btn {
+  min-width: 8em;
+  transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease;
+}
+
+/* The change itself: the pill's colours cross-fade, the new dot grows in from the spinner's place and the
+   new word fades up. Nothing moves sideways. The reduced-motion block at the end turns this off. */
+.status-btn .status-dot {
+  animation: status-dot-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.status-btn .status-label {
+  animation: status-label-in 300ms ease both;
+}
+
+@keyframes status-dot-in {
+  from { opacity: 0; transform: scale(0.3); }
+}
+
+@keyframes status-label-in {
+  from { opacity: 0; transform: translateY(2px); }
+}
+
 /* Online is a filled green pill with a solid dot; Offline an empty grey one with a hollow ring. Hover keeps
    the look (the extra .ant-btn outranks antd's own hover rule), since a click only re-checks the state. */
 body .ant-btn.status-btn.is-online,
@@ -1167,13 +1240,6 @@ body .choice-card:has(:focus-visible) {
   font-size: 12px;
 }
 
-.header-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
-  gap: 8px;
-  align-items: start;
-}
-
 .dialog-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1331,13 +1397,11 @@ body .icon-btn[aria-disabled='true'] {
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg-surface);
-  box-shadow: inset 0 1px 0 rgba(241, 239, 231, 0.06), 0 30px 60px -20px rgba(0, 0, 0, 0.9);
-}
-
-:root[data-theme='light'] .login-card {
-  box-shadow: 0 1px 0 rgba(16, 20, 22, 0.04), 0 24px 48px -16px rgba(16, 20, 22, 0.18);
+  border-radius: 20px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
 }
 
 /* Title and subtitle as a page header: 20/28 over 14px secondary text, 2px apart. */
@@ -1410,12 +1474,12 @@ body .icon-btn[aria-disabled='true'] {
 .login-card .ant-input:focus,
 .login-card .ant-input-affix-wrapper-focused {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.3);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .login-card .ant-btn-primary {
   font-weight: 600;
-  box-shadow: 0 8px 24px -8px rgba(251, 146, 60, 0.55);
+  box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.55);
   transition: filter 150ms;
 }
 
@@ -1512,16 +1576,16 @@ body .icon-btn[aria-disabled='true'] {
   --bm-route: var(--border-hover);
   --bm-orbit: var(--border-hover);
   --bm-nodestroke: var(--border-hover);
-  --bm-lime: #fb923c;
+  --bm-lime: #7dd3fc;
   --bm-info: #7ea2b8;
   --bm-off: #7a8287;
   --bm-glow: 0.14;
   --bm-quiet: 0.9;
 }
 
-/* Light: a deeper orange for hubs and packets, which the pale page would wash out. */
+/* Light: a deeper sky for hubs and packets, which the pale page would wash out. */
 :root[data-theme='light'] .login-bg {
-  --bm-lime: #ea580c;
+  --bm-lime: #0369a1;
   --bm-info: #2f5f7a;
   --bm-off: #8a9188;
   --bm-glow: 0.32;
@@ -1709,7 +1773,7 @@ body .terminal-host .xterm-viewport {
   flex: 1;
 }
 
-/* ---------- Remote Files: two devices ---------- */
+/* ---------- File Explorer: two devices ---------- */
 /* Two file panes with the copy arrows between them; below 1200px they stack and the arrows turn to point down/up. */
 .files-duo {
   display: grid;
@@ -2051,8 +2115,9 @@ a:has(> .ant-tag) {
 }
 
 
-/* A usage figure with its bar filling the cell behind it. The fill is a tint, so the figure on top stays readable
-   (about 9:1 in both themes) whatever the percentage; it turns red-tinted over the alert threshold. */
+/* A usage figure with its bar filling the cell behind it. The fill stays a neutral tint at every level, so the figure
+   on top keeps its contrast; the level is a 3 px strip along the fill's bottom edge (grey, yellow within 15 points of
+   the threshold, red over it), and over the threshold a red warning icon joins the figure. */
 .meter-cell {
   position: relative;
   display: flex;
@@ -2074,13 +2139,33 @@ a:has(> .ant-tag) {
   background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
 }
 
-.meter-cell.is-over .meter-fill {
-  background: color-mix(in srgb, var(--error) 30%, transparent);
+.meter-fill::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--text-disabled);
+}
+
+.meter-cell.is-high .meter-fill::after {
+  background: var(--warning-fill);
+}
+
+.meter-cell.is-over .meter-fill::after {
+  background: var(--error);
 }
 
 .meter-value {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-weight: 600;
+}
+
+/* The icon carries the red: red text on the bar's grey tint falls under 4.5:1, while the icon only needs 3:1. */
+.meter-cell.is-over .meter-value svg {
+  color: var(--error);
 }
 
 /* Usage over time: the chart, and its own numbers in a column on the right (a row of four below 992px). */

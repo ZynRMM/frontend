@@ -43,11 +43,12 @@ export interface FileListing {
   entries: FileEntry[]
 }
 
-export interface RemoteService {
+export interface DockerContainer {
+  id: string
   name: string
-  port: number
-  /** Reached through the panel's reverse proxy, never directly. */
-  path: string
-  status: 'running' | 'stopped'
-  kind: string
+  image: string
+  state: 'running' | 'paused' | 'exited'
+  /** Docker's own words, such as "Up 3 hours"; data, so never translated. */
+  status: string
+  ports: string[]
 }

@@ -14,7 +14,7 @@ export function useDeviceParam() {
     devices,
     deviceId,
     device: devices.find((d) => d.id === deviceId) ?? null,
-    // Other params stay: Remote Files keeps its second device in `?with=`.
+    // Other params stay: File Explorer keeps its second device in `?with=`.
     setDeviceId: (next: string) =>
       setParams(
         (current) => {
