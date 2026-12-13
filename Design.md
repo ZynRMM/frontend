@@ -192,11 +192,16 @@ Gotchas:
 - `Logo`: mark + "Zyn" (the "yn" in `accent`). Sider uses 24 px, sign-in 40 px.
 
 ### Favicon and app icons
-- `public/favicon.svg`: the same tile and fox on a 512 viewBox. The tile is opaque, so one file reads on light and dark tab bars.
-- `pwa-192.png`, `pwa-512.png`: the same icon as it is, with transparent corners.
-  `pwa-maskable-512.png`: a full-bleed gradient (no rounded corners, because a launcher cuts its own shape) with the fox at 84 %
-  of its size, so the ear tips stay inside the 80 % safe zone Android crops to.
-  Manifest `background_color` is `#38bdf8`, the tile's middle stop, so the splash never shows the icon as a box; `theme_color` is `#ffffff`.
+- `public/favicon.svg`: the fox head alone, no tile, on a square viewBox cropped to the head (`56 56 400 400`).
+  Head and nose are filled with one vertical gradient from `#38BDF8` to `#0284C7` (user space, so both share it). The
+  eyes and ear insides are cut out and show the tab bar. The deep bottom stop keeps the head visible on a light tab
+  bar, and the sky top keeps it visible on a dark one.
+- `pwa-192.png`, `pwa-512.png`: the same head on transparency with a small margin.
+  `pwa-maskable-512.png`: the head at 84 % on full-bleed `#0b0c0e` (the dark page background). There are no corners,
+  because the launcher cuts its own shape, and the ear tips stay inside the 80 % safe zone Android crops to. iOS uses
+  it as the apple-touch icon.
+  Manifest `background_color` is `#0b0c0e`, so the splash shows the sky head on the dark page colour. `theme_color`
+  is `#ffffff`.
 
 ### Sider menu
 - Logo row 56 tall with a bottom `border`, padding `0 20px`, so it lines up with the header.
