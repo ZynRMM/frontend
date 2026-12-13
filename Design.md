@@ -188,7 +188,7 @@ Gotchas:
 ## 6. Components
 
 ### Logo (`src/components/Logo.tsx`)
-- `LogoMark`: the Zyn fox on a sky tile. The tile is a rounded square (radius 112 of 512) with a vertical gradient from `#7DD3FC` through `#38BDF8` to `#0284C7`. The fox is a flat near-black (`#04121A`) faceted head with its eyes cut out, so the gradient shows through, and a nose of the same colour. All colours are fixed, so it reads on any ground in both themes; each instance takes its own gradient id.
+- `LogoMark`: the Zyn fox head alone, with no tile, the same drawing as the favicon: a faceted head with its eyes and ear insides cut out, plus a nose. Both are filled with one vertical gradient from `#38BDF8` to `#0284C7`. The viewBox (`56 56 400 400`) is cropped to the head, so it fills its size. The colours are fixed: the sky top reads on dark grounds and the deep bottom on light ones, in both themes. Each instance takes its own gradient id.
 - `Logo`: mark + "Zyn" (the "yn" in `accent`). Sider uses 24 px, sign-in 40 px.
 
 ### Favicon and app icons
