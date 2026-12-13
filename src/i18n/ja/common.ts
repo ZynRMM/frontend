@@ -23,11 +23,13 @@ const ja: Record<string, string> = {
   // src/config/nav.ts
   Overview: '概要',
   Dashboard: 'ダッシュボード',
+  Fleet: 'デバイス管理',
   Device: 'デバイス',
   Devices: 'デバイス',
   Groups: 'グループ',
   Remote: 'リモート',
   'File Explorer': 'ファイルエクスプローラー',
+  Monitoring: '監視',
   Alert: 'アラート',
   Alerts: 'アラート',
   Rules: 'ルール',

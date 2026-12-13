@@ -404,10 +404,13 @@ Add new ones there in the same style; don't mix in antd's icon set. No emoji.
 
 **Sider groups**
 - Overview: Dashboard
-- Device: Devices, Groups
+- Fleet: Devices, Groups
 - Remote: Terminal, File Explorer, Docker
-- Alert: Alerts, Rules, Channels
+- Monitoring: Alerts, Rules, Channels
 - System: Users & Access, Enrollment tokens
+
+A group title never repeats its first item: "Device / Devices" read as "Thiết bị / Thiết bị" and "デバイス / デバイス",
+since Vietnamese and Japanese have no plural. Fleet is "Quản lý thiết bị" / "デバイス管理", Monitoring "Giám sát" / "監視".
 
 | Screen | Route | What is on it |
 |---|---|---|

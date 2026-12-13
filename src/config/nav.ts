@@ -9,7 +9,8 @@ const groups = (): NavGroup[] => [
     items: [{ icon: 'dashboard', label: t('Dashboard'), path: '/dashboard' }],
   },
   {
-    title: t('Device'),
+    // Group titles differ from their first item: Vietnamese and Japanese have no plural to tell them apart.
+    title: t('Fleet'),
     items: [
       { icon: 'devices', label: t('Devices'), path: '/devices' },
       { icon: 'tag', label: t('Groups'), path: '/groups' },
@@ -24,7 +25,7 @@ const groups = (): NavGroup[] => [
     ],
   },
   {
-    title: t('Alert'),
+    title: t('Monitoring'),
     items: [
       { icon: 'bell', label: t('Alerts'), path: '/alerts' },
       { icon: 'warning', label: t('Rules'), path: '/alert-rules' },

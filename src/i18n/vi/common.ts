@@ -22,11 +22,13 @@ const vi: Record<string, string> = {
   // src/config/nav.ts
   Overview: 'Tổng quan',
   Dashboard: 'Bảng điều khiển',
+  Fleet: 'Quản lý thiết bị',
   Device: 'Thiết bị',
   Devices: 'Thiết bị',
   Groups: 'Nhóm',
   Remote: 'Truy cập từ xa',
   'File Explorer': 'Trình quản lý tệp',
+  Monitoring: 'Giám sát',
   Alert: 'Cảnh báo',
   Alerts: 'Cảnh báo',
   Rules: 'Quy tắc',
