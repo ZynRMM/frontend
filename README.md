@@ -132,8 +132,6 @@ These are the endpoints the app calls today:
 | POST | `/api/enrollments/{host}/approve`, `/api/enrollments/{host}/reject` |
 | GET · POST | `/api/enrollment-tokens` (`{ lifetime, maxDevices }` to create, `maxDevices` 1 to 1,000,000, left out for no limit, `1h`, `24h` or `7d`; replies `[{ id, token, expiresAt, maxDevices }]`; a token only authenticates enrollment and belongs to no group; every reply carries the full token so it can be copied again; System only) |
 | DELETE | `/api/enrollment-tokens/{id}` (revoke) |
-| GET | `/api/sessions/summary` |
-| GET | `/api/disk-forecast` (`[{ host, disk, perDay, daysLeft }]`, the five disks full soonest at their last 7 days' rate; placeholder name) |
 | GET · POST | `/api/alerts` (`{ name, ruleIds, groupIds, deviceIds, channelIds, message }`, both scope lists empty = every device; placeholder name) |
 | PATCH · DELETE | `/api/alerts/{id}` |
 | GET · POST | `/api/alert-rules` (`{ name, metric: cpu\|ram\|disk\|offline, threshold, minutes }`; delete drops the rule from every alert; placeholder name) |

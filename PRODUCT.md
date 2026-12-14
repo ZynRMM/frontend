@@ -45,7 +45,7 @@ The control plane runs on the company's own server, inside its network; there is
 5. Zyn Server lets the agent in and the tunnel opens.
 
 **Remote access and usage**
-- Docker containers on an agent machine are listed through the agent tunnel (`/devices/{host}/containers`, a placeholder name Zyn Server does not have yet; only the demo answers). Start, stop and restart are not available yet. Reaching internal web apps through the reverse proxy at `/web/{agent}/{app}/*` has no screen since the Remote Service page was replaced.
+- Docker containers on an agent machine are listed through the agent tunnel (`/devices/{id}/containers`, a placeholder name Zyn Server does not have yet; only the demo answers). Start, stop and restart are not available yet. Reaching internal web apps through the reverse proxy at `/web/{agent}/{app}/*` has no screen since the Remote Service page was replaced.
 - Zyn is used mainly in desktop browsers. It can be installed as a PWA, and can be open in several tabs or windows at once.
 
 ## Capabilities and Constraints
@@ -56,7 +56,7 @@ The control plane runs on the company's own server, inside its network; there is
 - Dark and light themes: the OS setting by default, switchable in the header.
 
 **What works end to end**
-- Zyn Server serves sign-in, sign-out, the device list, usage history, processes and enrollment tokens (`POST /log-in`, `POST /log-out`, `GET /devices`, `GET /devices/{host}`, `GET /devices/{host}/metrics`, `GET /devices/{id}/processes`, `/enrollment-tokens`, System only) so far. Every other screen calls its real endpoint; while Zyn Server answers 404 the screen shows empty tables and cards (`emptyIfMissing` in `services/queries.ts`), and any other failure shows its error state.
+- Zyn Server serves sign-in, sign-out, the device list, usage history, processes and enrollment tokens (`POST /log-in`, `POST /log-out`, `GET /devices`, `GET /devices/{id}`, `GET /devices/{id}/metrics`, `GET /devices/{id}/processes`, `/enrollment-tokens`, System only) so far. Every other screen calls its real endpoint; while Zyn Server answers 404 the screen shows empty tables and cards (`emptyIfMissing` in `services/queries.ts`), and any other failure shows its error state.
 - The password-reset request posts to `/forgot-password`, a route Zyn Server does not have yet; the name is a placeholder.
 - File Explorer can open a second device and copy or one-way sync files between the two. It calls `/file-transfers`, another placeholder name Zyn Server does not have yet; only the demo runs it.
 - Alerts: a rule is a named condition (CPU, RAM or disk over a limit, or offline, for N minutes). An alert applies rules to all devices, groups or single devices and sends a message, from a template with fields such as {device} and {value}, to channels: Telegram (bot token + chat ID), email (Gmail app password or any SMTP server) or Microsoft Teams (a channel's Workflows webhook URL). Zyn Server is expected to evaluate and send; Zyn only configures it through `/alerts`, `/alert-rules` and `/alert-channels`, placeholder names. Secrets are write-only. Only the demo answers today, and its Send test sends nothing.

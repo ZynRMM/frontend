@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Device } from '../types/device'
-import { filterDevices, groupHealth, issuesOf, membershipChanges, reachable, summarize, triage, usageLevel } from './devices'
-import { DAY, fromNow, MINUTE } from './time'
+import { filterDevices, membershipChanges, reachable, usageLevel } from './devices'
+import { DAY, fromNow } from './time'
 
 const NOW = Date.parse('2026-11-03T12:00:00Z')
 const iso = (offsetMs: number) => fromNow(offsetMs, NOW)
@@ -27,53 +27,6 @@ describe('usageLevel', () => {
   })
 })
 
-describe('issuesOf', () => {
-  it('flags metrics over thresholds', () => {
-    expect(issuesOf(dev({ cpu: 96, disk: 85 })).map((i) => i.kind)).toEqual(['cpu', 'disk'])
-  })
-  it('reports only the lost heartbeat for offline devices', () => {
-    expect(issuesOf(dev({ online: false, cpu: 99 })).map((i) => i.kind)).toEqual(['offline'])
-  })
-  it('flags an outdated agent as a warning', () => {
-    expect(issuesOf(dev({ agentOutdated: true })).map((i) => [i.kind, i.level])).toEqual([['agent', 'warning']])
-  })
-})
-
-describe('triage', () => {
-  it('sorts critical, then warning, then offline, and leaves healthy devices out', () => {
-    const rows = triage(
-      [
-        dev({ host: 'OFF', online: false }),
-        dev({ host: 'OK' }),
-        dev({ host: 'DISK', disk: 90 }),
-        dev({ host: 'CPU', cpu: 95, disk: 90 }),
-      ],
-    )
-    expect(rows.map((r) => [r.device.host, r.severity])).toEqual([
-      ['CPU', 'critical'],
-      ['DISK', 'warning'],
-      ['OFF', 'offline'],
-    ])
-  })
-})
-
-describe('groupHealth', () => {
-  it('counts each group and puts groups in trouble first', () => {
-    const groups = [{ id: 'g-a', name: 'A' }, { id: 'g-b', name: 'B' }, { id: 'g-c', name: 'C' }]
-    const list = [
-      dev({ host: 'A1', groups: ['g-a'] }),
-      dev({ host: 'B1', groups: ['g-b', 'g-a'], cpu: 95 }),
-      dev({ host: 'B2', groups: ['g-b'], online: false }),
-    ]
-    const rows = groupHealth(list, groups)
-    expect(rows.map((g) => [g.group.id, g.total, g.online, g.healthy, g.critical, g.offline, g.worst?.device.host])).toEqual([
-      ['g-a', 2, 2, 1, 1, 0, 'B1'],
-      ['g-b', 2, 1, 0, 1, 1, 'B1'],
-      ['g-c', 0, 0, 0, 0, 0, undefined],
-    ])
-  })
-})
-
 describe('filterDevices', () => {
   const list = [dev({ host: 'PC-001' }), dev({ host: 'SRV-02', ip: '192.168.10.2', osFamily: 'Linux', online: false })]
   const none = { q: '', os: '', status: '', group: '' }
@@ -88,20 +41,6 @@ describe('filterDevices', () => {
   it('filters by any one of the device groups', () => {
     const both = [dev({ host: 'A', groups: ['g-1', 'g-2'] }), dev({ host: 'B', groups: [] })]
     expect(filterDevices(both, { ...none, group: 'g-2' }).map((d) => d.host)).toEqual(['A'])
-  })
-})
-
-describe('summarize', () => {
-  it('counts devices, offline time and latency', () => {
-    const s = summarize(
-      [
-        dev({ cpu: 95, latencyMs: 30 }),
-        dev({ latencyMs: 10 }),
-        dev({ online: false, lastSeen: iso(-20 * MINUTE) }),
-      ],
-      NOW,
-    )
-    expect(s).toMatchObject({ total: 3, online: 2, offline: 1, staleOffline: 1, avgLatency: 20 })
   })
 })
 

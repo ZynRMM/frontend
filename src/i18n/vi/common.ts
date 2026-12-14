@@ -62,11 +62,7 @@ const vi: Record<string, string> = {
   "Couldn't send the reset email. {reason}": 'Không gửi được email đặt lại mật khẩu. {reason}',
 
   // src/utils/devices.ts
-  'Heartbeat lost': 'Mất heartbeat',
-  'High CPU': 'CPU cao',
-  'High RAM': 'RAM cao',
   'Disk almost full': 'Ổ đĩa sắp đầy',
-  'Outdated agent': 'Agent cũ',
 
   // src/components/AgentVersion.tsx
   'A newer agent has been released': 'Đã có phiên bản agent mới hơn',

@@ -1,6 +1,6 @@
 import { isAxiosError } from 'axios'
 import type { TimeRange } from '../types/dashboard'
-import type { Device, DeviceGroup, DeviceProcess, MetricPoint, PendingEnrollment, DiskForecast } from '../types/device'
+import type { Device, DeviceGroup, DeviceProcess, MetricPoint, PendingEnrollment } from '../types/device'
 import { http } from './http'
 
 // Endpoints follow the canvas's proposed Zyn Server API; /metrics, /processes and /enrollments are not in it yet.
@@ -36,12 +36,6 @@ export async function getDeviceMetrics(id: string, range: TimeRange) {
 
 export async function getProcesses(id: string) {
   const { data } = await http.get<DeviceProcess[]>(`/devices/${encodeURIComponent(id)}/processes`)
-  return data
-}
-
-// /disk-forecast is a proposal for Zyn Server: the disks filling up fastest, soonest full first.
-export async function getDiskForecast() {
-  const { data } = await http.get<DiskForecast[]>('/disk-forecast')
   return data
 }
 

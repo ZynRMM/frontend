@@ -1,7 +1,7 @@
 import type { Alert, AlertChannel, AlertRule } from '../types/alert'
 import type { Account, EnrollmentToken } from '../types/admin'
-import type { RemoteSessions, TimeRange } from '../types/dashboard'
-import type { Device, DeviceGroup, DeviceProcess, DiskForecast, MetricPoint, OsFamily, PendingEnrollment, ProcessStatus } from '../types/device'
+import type { TimeRange } from '../types/dashboard'
+import type { Device, DeviceGroup, DeviceProcess, MetricPoint, OsFamily, PendingEnrollment, ProcessStatus } from '../types/device'
 import type { FileEntry, FileListing, DockerContainer, Shell } from '../types/remote'
 import { DAY, MINUTE, SECOND, fromNow } from '../utils/time'
 
@@ -172,24 +172,6 @@ export function deviceMetrics(host: string, range: TimeRange): MetricPoint[] {
   }))
 }
 
-/** Fits a line through each online device's 7 days of disk use and keeps the five that fill up soonest. */
-export function diskForecast(): DiskForecast[] {
-  return devices
-    .filter((d) => d.online)
-    .flatMap((d) => {
-      const points = deviceMetrics(d.host, '7d')
-      const xs = points.map((p) => Date.parse(p.at) / DAY)
-      const ys = points.map((p) => p.disk)
-      const mx = xs.reduce((a, b) => a + b, 0) / xs.length
-      const my = ys.reduce((a, b) => a + b, 0) / ys.length
-      const perDay = xs.reduce((sum, x, i) => sum + (x - mx) * (ys[i] - my), 0) / xs.reduce((sum, x) => sum + (x - mx) ** 2, 0)
-      if (!(perDay > 0.05)) return []
-      return [{ id: d.id, host: d.host, disk: d.disk, perDay: Math.round(perDay * 10) / 10, daysLeft: (100 - d.disk) / perDay }]
-    })
-    .toSorted((a, b) => a.daysLeft - b.daysLeft)
-    .slice(0, 5)
-}
-
 /** parent is the index of the parent's seed in the same list; none means no known parent. */
 type ProcessSeed = [name: string, user: string, cpu: number, memoryMb: number, status?: ProcessStatus, parent?: number]
 
@@ -264,11 +246,6 @@ export function processes(host: string): DeviceProcess[] {
     cpu: status === 'suspended' ? 0 : Math.round(cpu * load * (0.6 + Math.random() * 0.8) * 10) / 10,
     memoryMb: Math.round(memoryMb * (0.95 + Math.random() * 0.1) * 10) / 10,
   }))
-}
-
-export const remoteSessions: RemoteSessions = {
-  reconnects24h: 7,
-  summary: '2 terminals · 1 desktop',
 }
 
 export const pendingEnrollments: PendingEnrollment[] = [

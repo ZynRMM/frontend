@@ -63,11 +63,7 @@ const ja: Record<string, string> = {
   "Couldn't send the reset email. {reason}": 'リセット用のメールを送信できませんでした。{reason}',
 
   // src/utils/devices.ts
-  'Heartbeat lost': 'ハートビート途絶',
-  'High CPU': 'CPU 高負荷',
-  'High RAM': 'RAM 高負荷',
   'Disk almost full': 'ディスク残量わずか',
-  'Outdated agent': '古いエージェント',
 
   // src/components/AgentVersion.tsx
   'A newer agent has been released': '新しいエージェントがリリースされています',

@@ -314,7 +314,7 @@ Radius 16, padding `8px 12px`, warning or error set, 16 px icon, message with li
   48 px row per device: checkbox, host, a 12 px sub-line (alias · IP · its other groups), and the status as a dot plus
   the word. Ticked means in the group. A row that will change carries an "Adding" (success) or "Removing" (neutral)
   tag, and the footer reads "N to add · M to remove" with Cancel and Save changes. Saving PUTs
-  `/devices/{host}/groups` for each device that joins or leaves; a failed device is named and the rest still save.
+  `/devices/{id}/groups` for each device that joins or leaves; a failed device is named and the rest still save.
   New group (name required, at most 40 characters, unique ignoring case) opens the same drawer right after.
 - The Groups column header filters the table by one group (`?group=` in the URL).
 
@@ -439,9 +439,9 @@ since Vietnamese and Japanese have no plural. Fleet is "Quản lý thiết bị"
 
 Zyn Server wraps responses as `{ "data": ... }` on success and `{ "error": ... }` on failure. The app calls these today
 (all under `VITE_API_URL`, default `/api`): `/log-in` (its reply carries `role`, which decides who sees the System group), `/log-out`, `/forgot-password` (placeholder name), `/devices`
-and `/devices/{host}` with `/revoke`, `/shell`, `/files`, `/containers` (placeholder name), `/enrollments`,
-`/enrollment-tokens`, `/groups` (GET, POST, PATCH and DELETE `/groups/{id}`), `PUT /devices/{host}/groups`, `/devices/{host}/metrics?range=`, `/devices/{host}/processes`, `/sessions/summary`, `/disk-forecast`, `/users`, `/alerts`, `/alert-rules`, `/alert-channels`,
-`/file-transfers` (placeholder name; POST to start, GET to poll, DELETE to cancel). Zyn Server serves only `/log-in` and `/log-out` so far; README has the full table.
+and `/devices/{id}` with `/shell`, `/files`, `/containers` (placeholder name), `/enrollments`,
+`/enrollment-tokens`, `/groups` (GET, POST, PATCH and DELETE `/groups/{id}`), `PUT /devices/{id}/groups`, `/devices/{id}/metrics?range=`, `/devices/{id}/processes`, `/users`, `/alerts`, `/alert-rules`, `/alert-channels`,
+`/file-transfers` (placeholder name; POST to start, GET to poll, DELETE to cancel). Zyn Server serves sign-in, sign-out, the devices (list, detail, metrics, processes) and enrollment tokens so far; README has the full table.
 
 Realtime is planned over WebSocket (`/ws/events`, `/ws/terminal/{id}`).
 

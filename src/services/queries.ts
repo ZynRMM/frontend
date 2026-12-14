@@ -3,8 +3,7 @@ import { isAxiosError } from 'axios'
 import type { TimeRange } from '../types/dashboard'
 import { getTokens, getUsers } from './adminService'
 import { getAlertRules, getAlerts, getChannels } from './alertService'
-import { getRemoteSessions } from './dashboardService'
-import { getDevice, getDeviceMetrics, getDevices, getDiskForecast, getProcesses, getGroups, getPendingEnrollments } from './deviceService'
+import { getDevice, getDeviceMetrics, getDevices, getProcesses, getGroups, getPendingEnrollments } from './deviceService'
 import { getFiles, getContainers, getTransfer } from './remoteService'
 import { queryClient } from './queryClient'
 
@@ -46,8 +45,6 @@ export const deviceMetricsQuery = (id: string, range: TimeRange) =>
 export const processesQuery = (id: string) =>
   queryOptions({ queryKey: ['devices', id, 'processes'], queryFn: emptyIfMissing(() => getProcesses(id), []) })
 
-export const diskForecastQuery = queryOptions({ queryKey: ['disk-forecast'], queryFn: emptyIfMissing(getDiskForecast, []) })
-
 export const tokensQuery = queryOptions({ queryKey: ['enrollment-tokens'], queryFn: emptyIfMissing(getTokens, []) })
 
 export const alertsQuery = queryOptions({ queryKey: ['alerts'], queryFn: emptyIfMissing(getAlerts, []) })
@@ -59,11 +56,6 @@ export const alertChannelsQuery = queryOptions({ queryKey: ['alert-channels'], q
 export const pendingEnrollmentsQuery = queryOptions({
   queryKey: ['enrollments', 'pending'],
   queryFn: emptyIfMissing(getPendingEnrollments, []),
-})
-
-export const remoteSessionsQuery = queryOptions({
-  queryKey: ['sessions', 'summary'],
-  queryFn: emptyIfMissing(getRemoteSessions, { reconnects24h: 0, summary: '' }),
 })
 
 // ---- Remote ----

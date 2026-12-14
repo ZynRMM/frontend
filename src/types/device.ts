@@ -39,15 +39,6 @@ export interface Device {
   hardware: DeviceHardware
 }
 
-export type IssueKind = 'cpu' | 'ram' | 'disk' | 'agent' | 'offline'
-
-export interface Issue {
-  kind: IssueKind
-  label: string
-  value: string
-  level: 'error' | 'warning' | 'default'
-}
-
 /** Empty string means "All". */
 export interface DeviceFilter {
   q: string
@@ -87,18 +78,6 @@ export interface DeviceProcess {
   ppid: number
 }
 
-/** A disk that is filling up, as Zyn Server projects it from the last 7 days of usage. */
-export interface DiskForecast {
-  /** The device's ID; host is for display. */
-  id: string
-  host: string
-  /** Percent used now */
-  disk: number
-  /** Percentage points gained per day */
-  perDay: number
-  /** Days until 100 % at that rate */
-  daysLeft: number
-}
 
 export interface PendingEnrollment {
   host: string
