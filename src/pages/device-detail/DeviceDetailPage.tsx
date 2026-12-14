@@ -1,5 +1,6 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { Button, Card, Result, Tabs } from 'antd'
+import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Icon } from '../../components/Icon'
 import StatusButton from '../../components/StatusButton'
@@ -27,6 +28,8 @@ export default function DeviceDetailPage() {
   const { data: groups } = useSuspenseQuery(groupsQuery)
   // Shares the Processes tab's cache for the count; without its own interval it doesn't poll on the Performance tab.
   const { data: processes } = useQuery({ ...processesQuery(id), enabled: Boolean(device?.online) })
+  // Only the panel just switched to slides in; the first one shown when the page opens doesn't.
+  const [slideIn, setSlideIn] = useState<Tab | null>(null)
 
   if (!device) {
     return (
@@ -40,7 +43,10 @@ export default function DeviceDetailPage() {
   }
 
   const tab: Tab = params.get('tab') === 'performance' ? 'performance' : 'processes'
-  const openTab = (key: string) => setParams(key === 'performance' ? { tab: key } : {}, { replace: true })
+  const openTab = (key: string) => {
+    setSlideIn(key as Tab)
+    setParams(key === 'performance' ? { tab: key } : {}, { replace: true })
+  }
 
   return (
     <div className="stack">
@@ -81,10 +87,16 @@ export default function DeviceDetailPage() {
           items={[
             {
               key: 'processes',
+              className: slideIn === 'processes' ? 'tab-from-left' : undefined,
               label: device.online && processes ? t('Processes ({n})', { n: processes.length }) : t('Processes'),
               children: <ProcessesPanel device={device} />,
             },
-            { key: 'performance', label: t('Performance'), children: <PerformancePanel device={device} /> },
+            {
+              key: 'performance',
+              className: slideIn === 'performance' ? 'tab-from-right' : undefined,
+              label: t('Performance'),
+              children: <PerformancePanel device={device} />,
+            },
           ]}
         />
       </Card>

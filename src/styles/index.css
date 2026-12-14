@@ -485,6 +485,23 @@ body .device-tabs > .ant-tabs-nav {
   padding: 0 16px;
 }
 
+/* Switching tab: the new panel slides in from the side its tab sits on (destroyOnHidden remounts it). */
+.device-tabs .ant-tabs-body-holder {
+  overflow: hidden;
+}
+.tab-from-left.ant-tabs-content-active {
+  animation: tab-in-left 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tab-from-right.ant-tabs-content-active {
+  animation: tab-in-right 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tab-in-left {
+  from { opacity: 0; transform: translateX(-32px); }
+}
+@keyframes tab-in-right {
+  from { opacity: 0; transform: translateX(32px); }
+}
+
 .perf-panel {
   padding: 16px;
 }
@@ -1457,8 +1474,6 @@ body .icon-btn[aria-disabled='true'] {
   --bm-glyph: var(--text);
   --bm-mesh: var(--border);
   --bm-vert: var(--border-hover);
-  --bm-route: var(--border-hover);
-  --bm-orbit: var(--border-hover);
   --bm-nodestroke: var(--border-hover);
   --bm-lime: #7dd3fc;
   --bm-info: #7ea2b8;
@@ -1483,7 +1498,7 @@ body .icon-btn[aria-disabled='true'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .login-bg .bm-packet {
+  .login-bg .bm-motion {
     display: none;
   }
 }

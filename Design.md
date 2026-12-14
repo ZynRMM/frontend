@@ -275,6 +275,7 @@ marks under each chart. Hover or tap shows a crosshair, an 8 px dot per series a
 
 ### Tabs
 Underline tabs: active = `accent` text + 2 px underline. Used on Device detail (Processes · Performance), sitting on the card's top edge.
+Switching tab slides the new panel in from its tab's side (Processes from the left, Performance from the right): 32 px and a fade, 280 ms `cubic-bezier(0.2, 0.8, 0.2, 1)`. The first panel after the page opens doesn't slide.
 
 ### Alert
 Radius 16, padding `8px 12px`, warning or error set, 16 px icon, message with links.
@@ -373,10 +374,18 @@ rename or delete a file) stay visible and toast "<Doing something> isn't availab
 
 ### Sign-in page (`/login`)
 `/login` is public; every other route sends a signed-out visitor there and returns them to the page they asked for.
-- Full-window artwork (`src/assets/zyn.svg`, the canvas's sign-in art, inlined by `LoginBackground.tsx`): a mesh
-  lattice, sky hubs (`--bm-lime`: `#7dd3fc` dark, `#0369a1` light), OS tiles with status dots, and packets travelling along routes to the panel (SMIL, hidden under
-  reduced motion). It paints with `--bm-*` variables defined on `.login-bg`, mapped to theme tokens, so one file
-  serves both themes.
+- Full-window artwork (`src/assets/zyn.svg`, inlined by `LoginBackground.tsx`): a loose office network. It has no
+  ground of its own, so the same server-room aisle (`bg-glass.svg`) as every other screen shows through.
+  - About 100 scattered routers and switches. Each is a dot, sized and faded by a random depth, and linked by thin
+    straight lines to its 2 or 3 nearest neighbours. Spacing varies across the screen, so some patches are denser than
+    others and nothing reads as a grid.
+  - 8 OS tiles (Windows, Linux, macOS; 48 px, glass fill, a status dot): online in `--bm-lime` (`#7dd3fc` dark,
+    `#0369a1` light), attention in `--bm-info`, offline in `--bm-off` with a dashed link and dimmed.
+  - Each live device's packet hops node by node along its shortest path to Zyn Server, at the centre behind the card.
+    The links and hops on those paths are sky. Packets are SMIL and hidden under reduced motion
+    (`.bm-motion`).
+  - A radial "quiet" fade keeps the card readable and a vignette darkens the edges. It paints with `--bm-*` variables
+    defined on `.login-bg`, mapped to theme tokens, so one file serves both themes.
 - Theme toggle top-right. Centred: the 40 px logo lockup, then a 400 px card (padding 16, gap 12) on the same scale as
   the rest of the app: 32 px controls, 14 px text.
 - Card: "Sign in" + "Manage all your devices in one place.", Email, Password with "Forgot password?" on its label row,
