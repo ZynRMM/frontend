@@ -1,8 +1,8 @@
 # Zyn
 
-[![CI/CD](https://github.com/EdgeDock/EdgePortal/actions/workflows/ci.yml/badge.svg)](https://github.com/EdgeDock/EdgePortal/actions/workflows/ci.yml)
+[![CI/CD](https://github.com/ZynRMM/frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/ZynRMM/frontend/actions/workflows/ci.yml)
 
-This repo is the web console of **Zyn**, used by a company's IT team to monitor and remotely operate its Windows and Linux machines.
+This repo is the web console of **Zyn**, used by a company's IT team to monitor and remotely operate its Windows, Linux and macOS machines.
 
 Each machine runs **Zyn Agent**, which dials out to the company's self-hosted **Zyn Server** over gRPC + TLS, so machines need no public IP, inbound ports or VPN. Zyn talks only to Zyn Server.
 
@@ -12,15 +12,16 @@ Browser ── Zyn ──HTTPS / WebSocket──► Zyn Server (company server) 
 
 ## Status
 
-Every screen is built, and every screen calls the real Zyn Server API. Zyn Server serves only
-`POST /log-in` and `POST /log-out` so far, so the rest show an error until it has their endpoints (see
-[API contract](#api-contract)) — or run the [demo](#demo-mode), which answers all of them.
+Every screen is built, and every screen calls the real Zyn Server API. So far Zyn Server serves sign-in and
+sign-out, the devices (list, detail, metrics, processes) and enrollment tokens. While it answers 404 for an endpoint
+it doesn't have yet, the screen shows empty tables and cards; any other failure shows its error state (see
+[API contract](#api-contract)). The [demo](#demo-mode) answers every endpoint.
 
 | Module | Built | Zyn Server endpoint |
 |---|---|---|
 | Sign in and out (`/login`) | yes | `POST /log-in`, `POST /log-out` — live |
 | Dashboard | yes | missing |
-| Devices (list, detail with processes and performance, enrollment) | yes | `GET /devices`, `GET /devices/{host}`, `GET /devices/{host}/metrics`, `GET /devices/{host}/processes` — live; the rest missing |
+| Devices (list, detail with processes and performance, enrollment) | yes | `GET /devices`, `GET /devices/{id}`, `GET /devices/{id}/metrics`, `GET /devices/{id}/processes` — live; the rest missing |
 | Groups | yes | missing |
 | Terminal, File Explorer, Docker | yes | missing |
 | Alerts, Rules, Channels | yes | missing |
@@ -103,35 +104,43 @@ Further reading:
 
 Every request goes through `src/services`. Zyn Server wraps responses as `{ "data": ... }` on success and `{ "error": ... }` on failure.
 
+Devices are addressed by their agent ID (`{id}`), never by hostname: hostnames can repeat.
+
 These are the endpoints the app calls today:
 
 | Method | Endpoint |
 |---|---|
-| POST | `/api/log-in` → Zyn Server `/log-in` (`{ email, password }` → `{ id, name?, role }`, an 8-hour JWT set as the HttpOnly, SameSite=Strict `session` cookie; without `name` the header shows the part of the email before the @; `role` is `System` or `User`, and anything else counts as User, who never sees the System account section) |
+| POST | `/api/log-in` → Zyn Server `/log-in` (`{ email, password }` → `{ id, email, name?, role }`, an 8-hour JWT set as the HttpOnly, SameSite=Strict `session` cookie; without `name` the header shows the part of the email before the @; `role` is `System` or `User`, and anything else counts as User, who never sees the System account section) |
 | POST | `/api/log-out` → Zyn Server `/log-out` (clears the cookie) |
+| POST | `/api/forgot-password` (`{ email }`, requests a reset email; placeholder name) |
 | GET | `/api/devices` |
-| GET | `/api/devices/{host}` |
-| PUT | `/api/devices/{host}/groups` (`{ groupIds }`, replaces the device's groups) |
-| GET | `/api/devices/{host}/metrics?range=1h\|24h\|7d` (`[{ at, cpu, ram, disk, netIn, netOut }]`, percent and Mbps; averages per minute, 15 minutes or hour, oldest first; steps with no report are left out) |
-| GET | `/api/devices/{host}/processes` (`[{ pid, name, user, status, cpu, memoryMb }]`, polled every 5 s; every process at the agent's latest report, about every 10 s) |
+| GET · PATCH | `/api/devices/{id}` (PATCH `{ alias }` sets the name shown beside the hostname; empty clears it) |
+| PUT | `/api/devices/{id}/groups` (`{ groupIds }`, replaces the device's groups) |
+| GET | `/api/devices/{id}/metrics?range=1h\|24h\|7d` (`[{ at, cpu, ram, disk, netIn, netOut }]`, percent and Mbps; averages per minute, 15 minutes or hour, oldest first; steps with no report are left out) |
+| GET | `/api/devices/{id}/processes` (`[{ pid, ppid, name, user, status, cpu, memoryMb }]`, polled every 5 s; every process at the agent's latest report, about every 10 s) |
+| POST | `/api/devices/{id}/shell` (`{ shell, command }`; a command a rule matches is refused with 403 `{ error }`, the reason the terminal shows) |
+| GET | `/api/devices/{id}/files?path=` |
+| GET | `/api/devices/{id}/containers` (Docker containers; placeholder name) |
+| POST | `/api/file-transfers` (copy or sync files between two devices; placeholder name) |
+| GET · DELETE | `/api/file-transfers/{id}` (progress, polled every second while a file is copying; DELETE cancels) |
 | GET · POST | `/api/groups` (`{ name }` to create) |
 | PATCH · DELETE | `/api/groups/{id}` (rename with `{ name }`; delete keeps the devices) |
 | GET · POST | `/api/users` (`{ name, email, password, role }` to create; the System account sets the password and the panel sends no email; access is granted afterwards with PATCH) |
 | PATCH · DELETE | `/api/users/{id}` (`{ disabled, access }`) |
 | PATCH | `/api/account` (`{ name, currentPassword, password }`; the signed-in person edits their own name and password, a new password needs the current one) |
 | GET | `/api/enrollments?status=pending` |
+| POST | `/api/enrollments/{host}/approve`, `/api/enrollments/{host}/reject` |
 | GET · POST | `/api/enrollment-tokens` (`{ lifetime, maxDevices }` to create, `maxDevices` 1 to 1,000,000, left out for no limit, `1h`, `24h` or `7d`; replies `[{ id, token, expiresAt, maxDevices }]`; a token only authenticates enrollment and belongs to no group; every reply carries the full token so it can be copied again; System only) |
 | DELETE | `/api/enrollment-tokens/{id}` (revoke) |
 | GET | `/api/sessions/summary` |
 | GET | `/api/disk-forecast` (`[{ host, disk, perDay, daysLeft }]`, the five disks full soonest at their last 7 days' rate; placeholder name) |
-| GET · POST | `/api/alerts` (`{ name, ruleIds, groupIds, hosts, channelIds, message }`, both scope lists empty = every device; placeholder name) |
+| GET · POST | `/api/alerts` (`{ name, ruleIds, groupIds, deviceIds, channelIds, message }`, both scope lists empty = every device; placeholder name) |
 | PATCH · DELETE | `/api/alerts/{id}` |
 | GET · POST | `/api/alert-rules` (`{ name, metric: cpu\|ram\|disk\|offline, threshold, minutes }`; delete drops the rule from every alert; placeholder name) |
 | PATCH · DELETE | `/api/alert-rules/{id}` |
 | GET · POST | `/api/alert-channels` (`{ kind: telegram|email|teams, name, chatId, botToken }` for Telegram, `{ kind, name, smtpHost, smtpPort, username, password, to }` for email, `{ kind, name, webhookUrl }` for Microsoft Teams (a Workflows or Office 365 connector webhook); secrets are write-only and reads return `webhookTail` instead; placeholder name) |
 | PATCH · DELETE | `/api/alert-channels/{id}` (an omitted secret keeps the saved one; delete drops the channel from every alert) |
 | POST | `/api/alert-channels/{id}/test` (sends a test message) |
-| POST | `/api/devices/{host}/shell` refuses a command a rule matches with 403 `{ error }` (the reason the terminal shows) |
 
 ## Docker
 
@@ -166,7 +175,7 @@ Every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 | Job | What it does |
 |---|---|
 | `check` | Install dependencies, then lint and test. The other two jobs run only if this one passes. |
-| `docker` | Build the image and push it to GitHub Container Registry as `ghcr.io/edgedock/edgeportal:latest` and `:sha-<short commit>`. |
+| `docker` | Build the image and push it to GitHub Container Registry as `ghcr.io/zynrmm/frontend` tagged `latest`, `0.1.<run number>` and `sha-<short commit>`, then create the GitHub release `v0.1.<run number>`. |
 | `vercel` | Build and deploy to Vercel production. |
 
 To start a run by hand, use **Actions → CI/CD → Run workflow**.
@@ -182,14 +191,14 @@ To change the API base the image is built with, set this in **Settings → Secre
 To pull the image:
 
 ```bash
-docker pull ghcr.io/edgedock/edgeportal:latest
+docker pull ghcr.io/zynrmm/frontend:latest
 ```
 
 The first push creates the package as **private**. To make it public, change its visibility in the package settings on GitHub.
 
 ### Vercel
 
-The deploy uses the Vercel CLI (`vercel pull` → `vercel build` → `vercel deploy --prebuilt --prod`). [`vercel.json`](vercel.json) sends every app route to `index.html` and keeps the service worker uncached.
+The deploy uses the Vercel CLI (`vercel pull` → `vercel build` → `vercel deploy --prebuilt --prod`). [`vercel.json`](vercel.json) forwards `/api/*` to Zyn Server (stripping `/api`), sends every other app route to `index.html` and keeps the service worker uncached.
 
 It also sets `git.deploymentEnabled: false`, so Vercel's own Git integration never deploys a second time; only this workflow deploys.
 
@@ -208,11 +217,9 @@ One-time setup:
 
 Until those secrets exist, the `vercel` job fails with a message naming them; the Docker job is unaffected.
 
-The build-time variable `VITE_API_URL` comes from the Vercel project's **Environment Variables**; without it the deploy calls `/api` on its own domain.
+The build-time variable `VITE_API_URL` comes from the Vercel project's **Environment Variables**; without it the deploy calls `/api` on its own domain, which the rewrite in `vercel.json` forwards to Zyn Server. Being same-origin, that needs no CORS and keeps the `SameSite=Strict` cookie working.
 
-To use the real API from Vercel:
-- Set `VITE_API_URL` to Zyn Server's public URL, for example `https://panel.company.com`.
-- Meet the "Zyn Server on its own domain" requirements in [Deployment](#deployment). A `*.vercel.app` address is a different site from Zyn Server's domain, so give the portal a custom domain on the same site (or switch Zyn Server's cookies to `SameSite=None`).
+To point the deploy at another Zyn Server, change the `/api/:path*` destination in `vercel.json`. Setting `VITE_API_URL` to Zyn Server's own URL instead (for example `https://panel.company.com`) makes the browser call it cross-origin, so it must meet the "Zyn Server on its own domain" requirements in [Deployment](#deployment). A `*.vercel.app` address is a different site from Zyn Server's domain, so give the portal a custom domain on the same site (or switch Zyn Server's cookies to `SameSite=None`).
 
 ## License
 
