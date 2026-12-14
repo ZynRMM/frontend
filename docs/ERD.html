@@ -11,7 +11,11 @@
 <!--
   Zyn tables and how they connect, in the console's look (tokens from src/styles/index.css).
   Edit TABLES below: each table sits in a column (col) and stacks top to bottom in list order; a column with a
-  `ref` draws the line. Hover or tap a table to see only what it touches.
+  `ref` draws the line. Every table also has the COMMON columns (id, created_at, created_by, updated_at, updated_by),
+  which "Common columns" shows or hides. FEATURES sets the tabs: "All tables" is the whole schema, and each feature
+  shows only the tables it uses, in its own layout (the tab is kept in the URL hash).
+  Hover or tap a table to see only what it touches; drag a table (or focus it and use the arrow keys) to move it.
+  Moved tables keep their place per tab in localStorage; "Reset layout" puts the tab's tables back.
 -->
 <style>
 :root {
@@ -59,35 +63,58 @@ body::before {
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-header {
-  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px;
+/* Header and feature tabs share one sticky glass bar. */
+.top {
+  position: sticky; top: 0; z-index: 2;
   background: var(--glass-shell); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border);
 }
-h1 { margin: 0; font-size: 16px; font-weight: 600; }
-.hint { color: var(--text-secondary); font-size: 13px; }
-.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+header { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; }
+h1 { margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; }
+/* The hint gives way first: it shortens with an ellipsis rather than wrap the title or the buttons. */
+.hint { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-secondary); font-size: 13px; }
+.tools { margin-left: auto; flex: none; display: flex; align-items: center; gap: 8px; }
 .btn {
   height: 32px; min-width: 32px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid var(--border-control); border-radius: 8px; background: transparent; color: var(--text);
-  font: inherit; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s;
+  font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: border-color .2s, color .2s;
 }
 .btn:hover { border-color: var(--brand); color: var(--accent); }
 .btn.icon { padding: 0; }
 
-main { padding: 24px 20px 40px; }
-.board { position: relative; transform-origin: 0 0; }
+/* Underline tabs, as in the console: active = accent text + 2 px underline. */
+.tabs { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+.tab {
+  flex: none; height: 40px; padding: 0 8px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected='true'] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.tabs .group {
+  flex: none; align-self: center; margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--border);
+  font-size: 12px; color: var(--text-disabled); text-transform: uppercase; letter-spacing: .04em;
+}
+.tab .n { margin-left: 6px; font: 12px var(--mono); color: var(--text-disabled); }
+
+/* The stage is the board's size after scaling, so the page scrolls exactly as far as the diagram reaches. */
+main { padding: 24px 20px 40px; overflow-x: auto; }
+.stage { position: relative; }
+.board { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .links { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.links path { fill: none; stroke: var(--line); stroke-width: 1.5; transition: opacity .2s, stroke .2s; }
+.links path { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linejoin: miter; transition: opacity .2s, stroke .2s; }
 .links g.on path { stroke: var(--brand); stroke-width: 2.25; }
+.links g.audit path { stroke-dasharray: 4 4; opacity: .7; }
 .board.focus .links g:not(.on) { opacity: .1; }
 .board.focus .card:not(.on) { opacity: .3; }
 
+.card[hidden] { display: none; }
 .card {
-  position: absolute; width: 230px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  background: var(--glass); box-shadow: var(--shadow-card); cursor: pointer;
-  transition: opacity .2s, border-color .2s, top .3s ease;
+  position: absolute; width: 290px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  background: var(--glass); box-shadow: var(--shadow-card); cursor: grab; touch-action: none; user-select: none;
+  transition: opacity .2s, border-color .2s, top .3s ease, left .3s ease;
 }
+.card.dragging { cursor: grabbing; z-index: 1; transition: opacity .2s, border-color .2s; }
 .card.on { border-color: var(--brand); }
 .card h2 {
   margin: 0; height: 40px; padding: 0 14px; display: flex; align-items: center;
@@ -99,61 +126,122 @@ main { padding: 24px 20px 40px; }
 .badge { width: 22px; flex: none; font: 600 10px/16px var(--mono); text-align: center; border-radius: 4px; }
 .badge.pk { color: var(--pk); box-shadow: inset 0 0 0 1px var(--pk); }
 .badge.fk { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.row .type { margin-left: auto; font-size: 12px; color: var(--text-disabled); }
+/* An enum's type is a button: it opens a popover with the values. */
+.row .enum {
+  height: 24px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; background: transparent;
+  font: 12px var(--mono); color: var(--accent); cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.row .enum:hover, .row .enum[aria-expanded='true'] { border-color: var(--brand); background: var(--bg-raised); }
+.pop {
+  position: fixed; z-index: 3; min-width: 180px; max-width: 280px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--glass-shell); box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.pop[hidden] { display: none; }
+.pop h3 { margin: 0 0 8px; font: 600 12px var(--mono); color: var(--text-secondary); }
+.pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.pop li { padding: 2px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-raised); font: 12px/20px var(--mono); }
+.btn[aria-pressed='true'] { border-color: var(--brand); color: var(--accent); }
 
+.short { display: none; }
 @media (max-width: 700px) { .hint { display: none; } }
+/* Phones: tighter edges and short button labels, so the header fits 375 px. */
+@media (max-width: 600px) {
+  header { gap: 8px; padding: 0 12px; }
+  h1 { font-size: 15px; }
+  .tools { gap: 6px; }
+  .btn { padding: 0 10px; }
+  .long { display: none; }
+  .short { display: inline; }
+  .tabs { padding: 0 4px; }
+  main { padding: 16px 12px 32px; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="top">
 <header>
-  <svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="fox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#fox)"/><path fill="#04121A" fill-rule="evenodd" d="M256 188.1L309.5 165.1L391.7 62L393.6 232L426.1 302.7L301.9 390.6L281.7 415.9L230.3 415.9L210.1 390.6L85.9 302.7L118.4 232L120.3 62L202.5 165.1ZM136.1 107.8L135 198L179.7 162.5ZM375.9 107.8L377 198L332.3 162.5ZM154.7 270.2L184.4 267.8L208.2 285.5L177.8 290.7ZM357.3 270.2L327.6 267.8L303.8 285.5L334.2 290.7Z"/><path fill="#04121A" d="M281.7 414.4L256 448L230.3 414.4Z"/></svg>
+  <svg width="24" height="24" viewBox="56 56 400 400" aria-hidden="true"><defs><linearGradient id="fox" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="448"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs><path fill="url(#fox)" fill-rule="evenodd" d="M256 188.1L309.5 165.1L391.7 62L393.6 232L426.1 302.7L301.9 390.6L281.7 415.9L230.3 415.9L210.1 390.6L85.9 302.7L118.4 232L120.3 62L202.5 165.1ZM136.1 107.8L135 198L179.7 162.5ZM375.9 107.8L377 198L332.3 162.5ZM154.7 270.2L184.4 267.8L208.2 285.5L177.8 290.7ZM357.3 270.2L327.6 267.8L303.8 285.5L334.2 290.7Z"/><path fill="url(#fox)" d="M281.7 414.4L256 448L230.3 414.4Z"/></svg>
   <h1>Zyn tables</h1>
-  <span class="hint">Hover or tap a table to see what it connects to</span>
+  <span class="hint">Hover or tap a table to see what it connects to · drag to move it</span>
   <div class="tools">
+    <button class="btn" id="reset" title="Put every table on this tab back in its place"><span class="long">Reset layout</span><span class="short">Reset</span></button>
+    <button class="btn" id="common" aria-pressed="true" title="id, created_at, created_by, updated_at, updated_by"><span class="long">Common columns</span><span class="short">Common</span></button>
     <button class="btn icon" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
   </div>
 </header>
-<main><div class="board" id="board"><svg class="links" id="links"></svg></div></main>
+<nav class="tabs" role="tablist" aria-label="View" id="tabs"></nav>
+</div>
+<div class="pop" id="pop" role="dialog" aria-label="Enum values" hidden><h3></h3><ul></ul></div>
+<main><div class="stage" id="stage"><div class="board" id="board"><svg class="links" id="links"></svg></div></div></main>
 
 <script>
-// Each column: [name, ref?]. A name ending in "*" is the primary key; a column with a ref is a foreign key.
+// Each column: [name, type, ref?]; a column with a ref is a foreign key to that table's id. Types are PostgreSQL;
+// "enum" lists its values in the tooltip. Every table also gets the COMMON columns: id first, the audit four last.
+const COMMON = { id: ['id', 'uuid'], audit: [['created_at', 'timestamptz'], ['created_by', 'uuid', 'accounts'], ['updated_at', 'timestamptz'], ['updated_by', 'uuid', 'accounts']] }
+const ENUMS = {
+  role: 'System | User', os: 'Windows | Linux | macOS', kind_session: 'terminal | files | docker', state: 'copying | done | skipped | cancelled | failed',
+  metric: 'cpu | ram | disk | offline', kind_channel: 'telegram | email | teams', result: 'answered | timeout | unreachable',
+}
 const TABLES = [
-  { name: 'accounts', col: 0, cols: [['id*'], ['email'], ['name'], ['role'], ['password_hash'], ['disabled'], ['last_sign_in_at'], ['created_at']] },
-  { name: 'enrollment_tokens', col: 0, cols: [['id*'], ['token_hash'], ['expires_at'], ['max_devices'], ['created_by', 'accounts'], ['created_at']] },
-  { name: 'pending_enrollments', col: 0, cols: [['id*'], ['token_id', 'enrollment_tokens'], ['host'], ['os'], ['ip'], ['requested_at']] },
+  { name: 'accounts', col: 0, cols: [['email', 'varchar(255)'], ['name', 'varchar(100)'], ['role', 'enum', null, ENUMS.role], ['password_hash', 'text'], ['disabled', 'boolean'], ['last_sign_in_at', 'timestamptz']] },
+  { name: 'enrollment_tokens', col: 0, cols: [['token_hash', 'text'], ['expires_at', 'timestamptz'], ['max_devices', 'integer']] },
+  { name: 'pending_enrollments', col: 0, cols: [['token_id', 'uuid', 'enrollment_tokens'], ['host', 'text'], ['os', 'enum', null, ENUMS.os], ['ip', 'inet']] },
 
-  { name: 'account_group_access', col: 1, cols: [['account_id*', 'accounts'], ['group_id*', 'device_groups']] },
-  { name: 'account_device_access', col: 1, cols: [['account_id*', 'accounts'], ['device_id*', 'devices']] },
-  { name: 'remote_sessions', col: 1, cols: [['id*'], ['account_id', 'accounts'], ['device_id', 'devices'], ['kind'], ['started_at'], ['ended_at']] },
-  { name: 'file_transfers', col: 1, cols: [['id*'], ['from_device_id', 'devices'], ['to_device_id', 'devices'], ['created_by', 'accounts'], ['from_path'], ['to_path'], ['created_at']] },
-  { name: 'file_transfer_items', col: 1, cols: [['transfer_id*', 'file_transfers'], ['name*'], ['size'], ['copied'], ['state']] },
+  { name: 'account_group_access', col: 1, cols: [['account_id', 'uuid', 'accounts'], ['group_id', 'uuid', 'device_groups']] },
+  { name: 'account_device_access', col: 1, cols: [['account_id', 'uuid', 'accounts'], ['device_id', 'uuid', 'devices']] },
+  { name: 'remote_sessions', col: 1, cols: [['account_id', 'uuid', 'accounts'], ['device_id', 'uuid', 'devices'], ['kind', 'enum', null, ENUMS.kind_session], ['ended_at', 'timestamptz']] },
+  { name: 'file_transfers', col: 1, cols: [['from_device_id', 'uuid', 'devices'], ['to_device_id', 'uuid', 'devices'], ['from_path', 'text'], ['to_path', 'text']] },
+  { name: 'file_transfer_items', col: 1, cols: [['transfer_id', 'uuid', 'file_transfers'], ['name', 'text'], ['size', 'bigint'], ['copied', 'bigint'], ['state', 'enum', null, ENUMS.state]] },
 
-  { name: 'device_groups', col: 2, cols: [['id*'], ['name'], ['created_at']] },
-  { name: 'device_group_members', col: 2, cols: [['device_id*', 'devices'], ['group_id*', 'device_groups']] },
-  { name: 'devices', col: 2, cols: [['id*'], ['enrollment_token_id', 'enrollment_tokens'], ['host'], ['alias'], ['os'], ['os_version'], ['os_architecture'], ['ip'], ['mac'], ['agent_version'], ['enrolled_at'], ['last_seen_at']] },
-  { name: 'device_metrics', col: 2, cols: [['device_id*', 'devices'], ['at*'], ['cpu'], ['ram'], ['disk'], ['net_in'], ['net_out']] },
+  { name: 'device_groups', col: 2, cols: [['name', 'varchar(100)']] },
+  { name: 'device_group_members', col: 2, cols: [['device_id', 'uuid', 'devices'], ['group_id', 'uuid', 'device_groups']] },
+  { name: 'devices', col: 2, cols: [['enrollment_token_id', 'uuid', 'enrollment_tokens'], ['host', 'text'], ['alias', 'varchar(100)'], ['os', 'enum', null, ENUMS.os], ['os_version', 'text'], ['os_architecture', 'text'], ['ip', 'inet'], ['mac', 'macaddr'], ['agent_version', 'text'], ['enrolled_at', 'timestamptz'], ['last_seen_at', 'timestamptz']] },
+  { name: 'device_metrics', col: 2, cols: [['device_id', 'uuid', 'devices'], ['at', 'timestamptz'], ['cpu', 'real'], ['ram', 'real'], ['disk', 'real'], ['net_in', 'real'], ['net_out', 'real']] },
+  // A ping: sent when someone presses a device's status button (created_by is who, created_at when);
+  // the agent's answer fills answered_at and latency_ms.
+  { name: 'device_pings', col: 2, cols: [['device_id', 'uuid', 'devices'], ['result', 'enum', null, ENUMS.result], ['answered_at', 'timestamptz'], ['latency_ms', 'integer']] },
 
-  { name: 'alert_scope_groups', col: 3, cols: [['alert_id*', 'alerts'], ['group_id*', 'device_groups']] },
-  { name: 'alert_scope_devices', col: 3, cols: [['alert_id*', 'alerts'], ['device_id*', 'devices']] },
-  { name: 'alert_events', col: 3, cols: [['id*'], ['alert_id', 'alerts'], ['rule_id', 'alert_rules'], ['device_id', 'devices'], ['value'], ['fired_at'], ['resolved_at']] },
+  { name: 'alert_scope_groups', col: 3, cols: [['alert_id', 'uuid', 'alerts'], ['group_id', 'uuid', 'device_groups']] },
+  { name: 'alert_scope_devices', col: 3, cols: [['alert_id', 'uuid', 'alerts'], ['device_id', 'uuid', 'devices']] },
+  { name: 'alert_events', col: 3, cols: [['alert_id', 'uuid', 'alerts'], ['rule_id', 'uuid', 'alert_rules'], ['device_id', 'uuid', 'devices'], ['value', 'real'], ['fired_at', 'timestamptz'], ['resolved_at', 'timestamptz']] },
 
-  { name: 'alerts', col: 4, cols: [['id*'], ['name'], ['message']] },
-  { name: 'alert_rule_links', col: 4, cols: [['alert_id*', 'alerts'], ['rule_id*', 'alert_rules']] },
-  { name: 'alert_channel_links', col: 4, cols: [['alert_id*', 'alerts'], ['channel_id*', 'alert_channels']] },
+  { name: 'alerts', col: 4, cols: [['name', 'varchar(100)'], ['message', 'text']] },
+  { name: 'alert_rule_links', col: 4, cols: [['alert_id', 'uuid', 'alerts'], ['rule_id', 'uuid', 'alert_rules']] },
+  { name: 'alert_channel_links', col: 4, cols: [['alert_id', 'uuid', 'alerts'], ['channel_id', 'uuid', 'alert_channels']] },
 
-  { name: 'alert_rules', col: 5, cols: [['id*'], ['name'], ['metric'], ['threshold'], ['minutes']] },
-  { name: 'alert_channels', col: 5, cols: [['id*'], ['kind'], ['name'], ['chat_id'], ['bot_token'], ['webhook_url'], ['smtp_host'], ['smtp_port'], ['username'], ['password'], ['recipients']] },
+  { name: 'alert_rules', col: 5, cols: [['name', 'varchar(100)'], ['metric', 'enum', null, ENUMS.metric], ['threshold', 'smallint'], ['minutes', 'integer']] },
+  { name: 'alert_channels', col: 5, cols: [['kind', 'enum', null, ENUMS.kind_channel], ['name', 'varchar(100)'], ['chat_id', 'text'], ['bot_token', 'text'], ['webhook_url', 'text'], ['smtp_host', 'text'], ['smtp_port', 'integer'], ['username', 'text'], ['password', 'text'], ['recipients', 'text[]']] },
 ]
 
-const W = 230, GAP_X = 80, GAP_Y = 28, HEAD = 40, ROW = 26, PAD = 4
-const board = document.getElementById('board'), svg = document.getElementById('links')
+// Tabs: "All tables" is the whole schema; a feature shows only the tables it reads or writes, laid out
+// as its own columns (left to right, each listing its tables top to bottom).
+const FEATURES = [
+  { id: 'all', label: 'All tables', layout: null },
+  // Ping: a person presses a device's status button (device_pings), and the agent reports every 5 s (device_metrics).
+  { id: 'ping', label: 'Ping', layout: [['devices'], ['device_pings', 'device_metrics']] },
+  // Register a device: an admin makes a token, the agent presents it (pending_enrollments), an admin approves (devices).
+  { id: 'register', label: 'Register device', layout: [['enrollment_tokens', 'pending_enrollments'], ['devices']] },
+]
+
+const MIN_SCALE = 0.6
+const W = 290, GAP_X = 140, GAP_Y = 32, HEAD = 40, ROW = 26, PAD = 4
+const stage = document.getElementById('stage'), board = document.getElementById('board'), svg = document.getElementById('links')
 const NS = 'http://www.w3.org/2000/svg'
 const byName = Object.fromEntries(TABLES.map((t) => [t.name, t]))
 let pinned = null
+let common = localStorage.getItem('zyn-erd-common') !== 'hidden'
+let shown = TABLES, colOf = {}
 
-const pkOf = (t) => t.cols.find(([n]) => n.endsWith('*'))[0].replace('*', '')
+// The columns a card shows: the common ones only while the toggle is on.
+const colsOf = (t) => common ? [COMMON.id, ...t.cols, ...COMMON.audit] : t.cols
+const isAudit = (n) => n === 'created_by' || n === 'updated_by'
+// Table names are shown in title case (device_pings → Device_Pings); data and code keep the real names.
+const titleOf = (name) => name.replace(/(^|_)([a-z])/g, (m, sep, c) => sep + c.toUpperCase())
 
 // ---- Cards ----
 const cards = {}
@@ -166,58 +254,91 @@ for (const t of TABLES) {
   cards[t.name] = el
 }
 function renderCards() {
+  closePop()
   for (const t of TABLES) {
-    cards[t.name].innerHTML = `<h2>${t.name}</h2><div class="rows">` + t.cols.map(([n, ref]) => {
-      const pk = n.endsWith('*'), name = n.replace('*', '')
+    cards[t.name].innerHTML = `<h2>${titleOf(t.name)}</h2><div class="rows">` + colsOf(t).map(([name, type, ref, values]) => {
+      const pk = name === 'id', audit = isAudit(name)
       const badge = pk ? '<span class="badge pk">PK</span>' : ref ? '<span class="badge fk">FK</span>' : '<span class="badge"></span>'
-      return `<div class="row${pk || ref ? ' key' : ''}"${ref ? ` title="→ ${ref}.${pkOf(byName[ref])}"` : ''}>${badge}${name}</div>`
+      const title = ref ? ` title="→ ${titleOf(ref)}.id"` : ''
+      const typeEl = values
+        ? `<button class="type enum" type="button" aria-haspopup="dialog" aria-expanded="false" data-col="${titleOf(t.name)}.${name}" data-values="${values}">enum</button>`
+        : `<span class="type">${type}</span>`
+      return `<div class="row${(pk || ref) && !audit ? ' key' : ''}"${title}>${badge}<span>${name}</span>${typeEl}</div>`
     }).join('') + '</div>'
   }
 }
 
-// ---- Layout: columns left to right, tables stacked in list order ----
+// ---- Layout: columns left to right, tables stacked in list order; a table dragged somewhere stays there ----
 const box = {}
+let feature = 'all', scale = 1
+const posKey = () => `zyn-erd-pos-${feature}`
+const saved = () => JSON.parse(localStorage.getItem(posKey()) || '{}')
+const place = (name) => { cards[name].style.left = `${box[name].x}px`; cards[name].style.top = `${box[name].y}px` }
 function layout() {
-  const tops = {}
-  for (const t of TABLES) {
-    const y = tops[t.col] ?? 0
+  const tops = {}, moved = saved()
+  // Columns left empty by the tab close up, keeping their order.
+  const used = [...new Set(shown.map((t) => colOf[t.name]))].sort((a, b) => a - b)
+  for (const k in box) delete box[k]
+  for (const t of shown) {
+    const c = colOf[t.name], y = tops[c] ?? 0
     const h = cards[t.name].offsetHeight
-    box[t.name] = { x: t.col * (W + GAP_X), y, h }
-    tops[t.col] = y + h + GAP_Y
-    cards[t.name].style.left = `${box[t.name].x}px`
-    cards[t.name].style.top = `${y}px`
+    box[t.name] = { x: used.indexOf(c) * (W + GAP_X), y, h, ...moved[t.name] }
+    tops[c] = y + h + GAP_Y
+    place(t.name)
   }
+  const width = Math.max(...Object.values(box).map((b) => b.x + W))
+  // Fit the width of the window, but never below MIN_SCALE (narrower screens scroll sideways) nor above 100 %.
+  // Set here only, so a drag never rescales under the pointer.
+  const main = document.querySelector('main'), cs = getComputedStyle(main)
+  const room = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+  scale = Math.min(1, Math.max(MIN_SCALE, room / width))
+  board.style.transform = `scale(${scale})`
+  fit()
+}
+// The board grows to hold every card, wherever it was dragged.
+function fit() {
   const width = Math.max(...Object.values(box).map((b) => b.x + W))
   const height = Math.max(...Object.values(box).map((b) => b.y + b.h))
   board.style.width = `${width}px`; board.style.height = `${height}px`
-  // Fit the width of the window; never blow up past 100 %.
-  const scale = Math.min(1, (document.querySelector('main').clientWidth - 40) / width)
-  board.style.transform = `scale(${scale})`
-  board.parentElement.style.height = `${height * scale + 64}px`
+  stage.style.width = `${width * scale}px`; stage.style.height = `${height * scale}px`
   svg.setAttribute('width', width); svg.setAttribute('height', height)
   drawLinks()
 }
 
-// ---- Lines: from the foreign key's row to the primary key's row ----
-const rowY = (t, col) => box[t.name].y + HEAD + PAD + t.cols.findIndex(([n]) => n.replace('*', '') === col) * ROW + ROW / 2
+// ---- Lines: from the foreign key's row to the primary key's row, square-routed ----
+// A hidden id (common columns off) takes the line to the table's title instead.
+const rowY = (t, col) => {
+  const i = colsOf(t).findIndex(([n]) => n === col)
+  return box[t.name].y + (i < 0 ? HEAD / 2 : HEAD + PAD + i * ROW + ROW / 2)
+}
 function drawLinks() {
   svg.innerHTML = ''
-  for (const t of TABLES) for (const [n, ref] of t.cols) {
-    if (!ref || !byName[ref]) continue
+  const laneOf = {}
+  // created_by and updated_by are drawn dashed: who made or last changed a row, not what it belongs to.
+  // On "All tables" they are left out: every table has them, and 40-odd lines to accounts would bury the rest.
+  for (const t of shown) for (const [n, , ref] of colsOf(t)) {
+    if (!ref || !box[ref] || (isAudit(n) && feature === 'all')) continue
     const to = byName[ref], a = box[t.name], b = box[ref]
-    const y1 = rowY(t, n.replace('*', '')), y2 = rowY(to, pkOf(to))
-    let x1, x2, d1, d2
-    if (a.x < b.x) { x1 = a.x + W; x2 = b.x; d1 = 1; d2 = 1 }
-    else if (a.x > b.x) { x1 = a.x; x2 = b.x + W; d1 = -1; d2 = -1 }
-    else { x1 = a.x + W; x2 = b.x + W; d1 = 1; d2 = -1 } // same column: loop out on the right
-    const bend = Math.max(50, Math.abs(x2 - x1) / 2)
+    const y1 = rowY(t, n), y2 = rowY(to, 'id')
+    // Square routing: across, down a lane beside the target, across. Lines to one table share a lane, so they merge.
+    let x1, x2, d1, d2, side
+    if (a.x + W + 24 <= b.x) { x1 = a.x + W; x2 = b.x; d1 = 1; d2 = 1; side = `L${b.x}` }
+    else if (b.x + W + 24 <= a.x) { x1 = a.x; x2 = b.x + W; d1 = -1; d2 = -1; side = `R${b.x}` }
+    else { x1 = a.x + W; x2 = b.x + W; d1 = 1; d2 = -1; side = `O${b.x}` } // overlapping: out and back on the right
+    const lanes = laneOf[side] ??= {}
+    const lane = 20 + 14 * ((lanes[ref] ??= Object.keys(lanes).length) % 7)
+    let vx
+    if (d1 === 1 && d2 === 1) vx = Math.min(x2 - 12, Math.max(x1 + 12, x2 - GAP_X + lane))
+    else if (d1 === -1) vx = Math.max(x2 + 12, Math.min(x1 - 12, x2 + lane))
+    else vx = Math.max(x1, x2) + lane
     const g = document.createElementNS(NS, 'g')
     g.dataset.from = t.name; g.dataset.to = ref
+    if (isAudit(n)) g.classList.add('audit')
     const p = document.createElementNS(NS, 'path')
     // Crow's foot on the many side (the foreign key), a bar on the one side.
     const foot = `M${x1 + 12 * d1} ${y1}L${x1} ${y1 - 6}M${x1 + 12 * d1} ${y1}L${x1} ${y1 + 6}`
     const bar = `M${x2 - 8 * d2} ${y2 - 6}V${y2 + 6}`
-    p.setAttribute('d', `M${x1} ${y1}C${x1 + bend * d1} ${y1} ${x2 - bend * d2} ${y2} ${x2} ${y2}` + foot + bar)
+    p.setAttribute('d', `M${x1} ${y1}H${vx}V${y2}H${x2}` + foot + bar)
     g.appendChild(p)
     svg.appendChild(g)
   }
@@ -239,12 +360,76 @@ function highlight(name) {
 board.addEventListener('mouseover', (e) => { const c = e.target.closest('.card'); if (c && !pinned) highlight(c.dataset.name) })
 board.addEventListener('mouseleave', () => { if (!pinned) highlight(null) })
 // Click or tap pins a table (touch screens have no hover); again, or a click on empty space, lets go.
+// ---- Enum values: a popover under the button ----
+const pop = document.getElementById('pop')
+let popFor = null
+function closePop() {
+  if (!popFor) return
+  popFor.setAttribute('aria-expanded', 'false')
+  pop.hidden = true; popFor = null
+}
+function openPop(btn) {
+  closePop()
+  pop.querySelector('h3').textContent = btn.dataset.col
+  pop.querySelector('ul').innerHTML = btn.dataset.values.split(' | ').map((v) => `<li>${v}</li>`).join('')
+  pop.hidden = false
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth
+  pop.style.left = `${Math.max(8, Math.min(r.right - w, innerWidth - w - 8))}px`
+  pop.style.top = `${r.bottom + 6}px`
+  btn.setAttribute('aria-expanded', 'true'); popFor = btn
+}
+document.addEventListener('click', (e) => { if (popFor && !e.target.closest('.pop, .enum')) closePop() })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && popFor) { const b = popFor; closePop(); b.focus() } })
+addEventListener('scroll', closePop, true)
+
 board.addEventListener('click', (e) => {
+  const en = e.target.closest('.enum')
+  if (en) { if (popFor === en) closePop(); else openPop(en); return }
+  if (dragged) { dragged = false; return }
   const c = e.target.closest('.card')
   pinned = c && pinned !== c.dataset.name ? c.dataset.name : null
   highlight(pinned)
 })
-board.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.card')) { e.preventDefault(); e.target.click() } })
+board.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); e.target.click() } })
+// ---- Drag: move a table with the pointer, or with the arrow keys when it has focus ----
+let drag = null, dragged = false
+const keep = (name) => { const all = saved(); all[name] = { x: box[name].x, y: box[name].y }; localStorage.setItem(posKey(), JSON.stringify(all)) }
+board.addEventListener('pointerdown', (e) => {
+  const c = e.target.closest('.card')
+  dragged = false
+  if (!c || e.button !== 0 || e.target.closest('.enum')) return
+  const b = box[c.dataset.name]
+  drag = { name: c.dataset.name, px: e.clientX, py: e.clientY, x: b.x, y: b.y, on: false }
+  c.setPointerCapture(e.pointerId)
+})
+board.addEventListener('pointermove', (e) => {
+  if (!drag) return
+  const dx = (e.clientX - drag.px) / scale, dy = (e.clientY - drag.py) / scale
+  if (!drag.on && Math.hypot(dx, dy) < 4) return // a small wobble is still a click
+  if (!drag.on) closePop()
+  drag.on = true
+  cards[drag.name].classList.add('dragging')
+  box[drag.name].x = Math.max(0, Math.round(drag.x + dx)); box[drag.name].y = Math.max(0, Math.round(drag.y + dy))
+  place(drag.name); fit()
+})
+const drop = () => {
+  if (!drag) return
+  if (drag.on) { cards[drag.name].classList.remove('dragging'); keep(drag.name); dragged = true }
+  drag = null
+}
+board.addEventListener('pointerup', drop)
+board.addEventListener('pointercancel', drop)
+board.addEventListener('keydown', (e) => {
+  const c = e.target.classList.contains('card') ? e.target : null, step = e.shiftKey ? 40 : 10
+  const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key]
+  if (!c || !d) return
+  e.preventDefault()
+  const b = box[c.dataset.name]
+  b.x = Math.max(0, b.x + d[0]); b.y = Math.max(0, b.y + d[1])
+  place(c.dataset.name); fit(); keep(c.dataset.name)
+})
+document.getElementById('reset').onclick = () => { localStorage.removeItem(posKey()); layout() }
+
 board.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c && !pinned) highlight(c.dataset.name) })
 
 // ---- Toolbar ----
@@ -252,7 +437,32 @@ const applyTheme = (m) => { document.documentElement.dataset.theme = m; localSto
 applyTheme(localStorage.getItem('zyn-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
 document.getElementById('theme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')
 
-renderCards(); layout()
+const tabs = document.getElementById('tabs')
+function openFeature(id) {
+  const f = FEATURES.find((x) => x.id === id) || FEATURES[0]
+  feature = f.id
+  shown = f.layout ? f.layout.flat().map((n) => byName[n]) : TABLES
+  colOf = Object.fromEntries(f.layout ? f.layout.flatMap((names, c) => names.map((n) => [n, c])) : TABLES.map((t) => [t.name, t.col]))
+  for (const t of TABLES) cards[t.name].hidden = !shown.includes(t)
+  for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.id === f.id))
+  history.replaceState(null, '', f.id === 'all' ? location.pathname : `#${f.id}`)
+  layout()
+  if (pinned && !box[pinned]) { pinned = null; highlight(null) }
+}
+tabs.innerHTML = FEATURES.map((f, i) => (i === 1 ? '<span class="group" aria-hidden="true">Features</span>' : '') +
+  `<button class="tab" role="tab" data-id="${f.id}">${f.label}<span class="n">${f.layout ? f.layout.flat().length : TABLES.length}</span></button>`).join('')
+tabs.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) openFeature(b.dataset.id) })
+
+const commonBtn = document.getElementById('common')
+commonBtn.setAttribute('aria-pressed', String(common))
+commonBtn.onclick = () => {
+  common = !common
+  localStorage.setItem('zyn-erd-common', common ? 'shown' : 'hidden')
+  commonBtn.setAttribute('aria-pressed', String(common))
+  renderCards(); layout()
+}
+
+renderCards(); openFeature(location.hash.slice(1))
 addEventListener('resize', layout)
 // Card heights follow the web font; lay out again once it is in.
 document.fonts && document.fonts.ready.then(layout)
