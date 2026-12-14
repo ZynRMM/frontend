@@ -343,7 +343,7 @@ Forms open in a drawer from the right (Enroll agent, New job, Create token, Crea
 screen in the drawer with a "Copy" button until the drawer closes.
 
 ### Channel icons (`src/components/ChannelIcon.tsx`, `src/assets/channels/*.svg`)
-Telegram, Email and Microsoft Teams marks in their own colours, 16 px (12 px inside a tag). The Teams mark is Simple Icons' path (CC0), white on a `#6264A7` rounded tile so it reads as solidly as the Telegram disc. They sit beside the written type;
+Telegram, Email and Microsoft Teams marks in their own colours, 16 px (12 px inside a tag). The Teams mark is the current multi-colour Microsoft Teams logo (two figures and the T tile, in its own gradients). They sit beside the written type;
 where only the channel name is written (Alerts' Send to tags) the icon carries the type as its alt text. Replace the
 SVG files to change the marks; no code changes.
 
